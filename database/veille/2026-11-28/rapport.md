@@ -1,3 +1,122 @@
+# Veille Repères 2027 · S48 · du 22 au 28 novembre 2026
+
+**Édition clôturée au 30 novembre 2026 — à relire avant publication sur le site.** La période est complète ; la vérification anti-doublon en production reste bloquée. Le présent rapport remplace la synthèse provisoire du 24 novembre, conservée en annexe pour traçabilité. Aucun SQL ni import.
+
+## 1. Synthèse
+
+- Le 23 novembre, Génération.s officialise son soutien à Jean-Luc Mélenchon.
+- Le même jour, le report de la réunion préparatoire de la primaire droite-centre prévue le 26 est annoncé.
+- Deux enquêtes de premier tour sont publiées pendant la période : Toluna Harris Interactive le 23 et OpinionWay le 26.
+- Le 27 novembre, Marine Le Pen présente son projet pour les outre-mer.
+- Le CESE ouvre sa convention citoyenne sur les finances publiques le 27 novembre.
+
+## 2. Faits retenus pour le digest
+
+| Date | Type | Axe | Portée | Fait | Candidats | Sources |
+|---|---|---|---|---|---|---|
+| 27/11 | programme | 3 | engagement | Marine Le Pen présente son projet pour les outre-mer, comprenant une loi de programmation sur douze ans. | le-pen | S1, S2 |
+| 27/11 | societe_civile | 8 | signal | Le CESE ouvre une convention citoyenne sur les finances publiques réunissant 150 citoyens tirés au sort, dont les conclusions sont attendues le 21 mars 2027. | — | S3, S4 |
+| 26/11 | sondage | 4 | signal | Le sondage OpinionWay pour CNEWS donne Marine Le Pen à 33 %, Jean-Luc Mélenchon à 16 % et David Lisnard à 12 % dans son scénario de premier tour. | le-pen, melenchon, lisnard | S5, S6 |
+| 23/11 | primaire | 1 | signal | Les équipes de Gabriel Attal, Bruno Retailleau et David Lisnard reportent leur réunion prévue le 26 novembre sur la primaire de la droite et du centre. | attal, retailleau, lisnard | S7, S8 |
+| 23/11 | ralliement | 1 | course | Génération.s officialise son soutien à Jean-Luc Mélenchon après un vote favorable de 85 % de ses adhérents. | melenchon | S9 |
+
+Le report est un signal, et non un changement acquis du champ des candidatures. Le sondage le plus récent est privilégié dans le digest ; l'autre reste documenté. Le CESE est retenu au titre de la société civile, sans modification des règles électorales.
+
+## 3. Autres mises à jour proposées
+
+### État initial et contrôle anti-doublon
+
+Le fichier de main est toujours généré le 4 novembre à 01:23:21 (+01:00), phase `declares`, dernier digest du 25 au 31 octobre. Production https://nogues.app/presidentielle/data/site.json inaccessible lors de la consultation. Les périodes 1–7, 8–14 et 15–21 novembre sont absentes du dernier digest visible dans ce snapshot ; aucune reprise rétroactive. Les dates du scrutin affichées sont les 18 avril et 2 mai 2027 ; le vote écologiste du 13 décembre est déjà au calendrier.
+
+| Domaine | Situation / proposition | Source |
+|---|---|---|
+| Candidatures | Riner et de Villepin absents du snapshot ; Ruffin encore déclaré ; changements antérieurs à S48, à contrôler séparément. Aucun nouveau statut proposé cette semaine. | Annexe provisoire |
+| Primaire | Réunion du 26 reportée ; rencontre autour de Gérard Larcher annoncée pour le lundi 30 novembre. Ne pas préjuger de son résultat. | S7, S8, S10 |
+| Calendrier | Proposer le 21 mars 2027 pour la restitution de la convention du CESE, axe 8, signal, sous réserve d'absence en production. | S3, S4 |
+| Programme | Documenter la loi de programmation ultramarine sur douze ans ; attendre le texte complet avant de coder les mesures détaillées. Source de niveau 3 citant la candidate. | S1, S2 |
+| Sondage | Remplacer éventuellement Ipsos bva des 21–22 octobre par OpinionWay du 26 novembre, après contrôle des slugs et du traitement de la valeur inférieure à 1 %. | S5, S6 |
+| Débats | Aucun nouveau placement suffisamment documenté identifié : nucléaire, thermique 2035, centres de données, IA, hébergement souverain, budget culture, revenu artistes-auteurs, agrément enseignement supérieur privé. Ne pas convertir cette absence en « non abordé ». | Recherche limitée |
+| Shift Project | Aucun fait directement lié à la présidentielle identifié dans la recherche ciblée ; couverture non exhaustive. | Recherche ciblée |
+| Biographies | Labib, Markovic et Mikolajczak sans bio dans le snapshot ; pas de nouvelle bio vérifiée cette semaine. | site.json |
+
+### Sondage OpinionWay pour CNEWS — vague 5
+
+Publication le 26 novembre, terrain du 25 au 26 novembre, 912 inscrits issus de 1 020 adultes, questionnaire en ligne et quotas. Le rapport indique 14 % sans intention exprimée et une incertitude de 1,7 à 3,8 points pour le scénario de premier tour. La notice 10400 confirme la méthodologie. Un seul scénario de premier tour ; les valeurs ne sont pas des fourchettes de scénarios.
+
+| Personnalité testée | % |
+|---|---:|
+| Nathalie Arthaud | 1 |
+| Jean-Luc Mélenchon | 16 |
+| Fabien Roussel | 2 |
+| Marine Tondelier | 1 |
+| Raphaël Glucksmann | 10 |
+| Karim Bouamrane | <1 |
+| Dominique de Villepin | 2 |
+| Gabriel Attal | 4 |
+| Édouard Philippe | 8 |
+| Teddy Riner | 2 |
+| Bruno Retailleau | 4 |
+| David Lisnard | 12 |
+| Nicolas Dupont-Aignan | 2 |
+| Éric Zemmour | 3 |
+| Marine Le Pen | 33 |
+
+Ne pas transformer <1 en zéro ou en 0,5 sans règle explicite. Ne pas importer partiellement en omettant les personnalités absentes de la base. La présence dans un sondage ne constitue pas une déclaration de candidature.
+
+### Toluna Harris Interactive — vague 10
+
+Publication du 23 novembre, terrain 18–19 novembre. Publication de l'institut et notice 10393 retrouvées (S11–S12). Les détails de l'édition provisoire sont conservés en annexe ; les tableaux complets n'ont pas été intégralement revérifiés lors de cette clôture. Priorité au sondage OpinionWay plus récent. Le registre de la Commission (S13) distingue également les enquêtes de popularité, de confiance et de primaire, qui ne sont pas assimilées à des intentions de vote présidentiel.
+
+## 4. Faits écartés
+
+| Date | Fait | Motif |
+|---|---|---|
+| 25/11 | David Lisnard réélu président de l'AMF avec 72,06 % des voix (S14). | Élection associative, ni investiture ni parrainage officiel ; contexte de campagne. |
+| 23/11 | Vague 10 Toluna Harris Interactive. | Sondage plus récent retenu au digest ; conservé en section 3. |
+| 28/11 | Gabriel Attal souhaite fixer les modalités de départage avant Noël (S10). | Souhait, pas accord formel ; lié au fait primaire déjà retenu. |
+| 19/11 | Règles de l'Arcom pour la présidentielle (S15). | Hors période ; à contrôler séparément. |
+| 22–24/11 | Déclarations de campagne et baromètres de popularité. | Voir annexe ; pas de changement établi du statut ou du programme dans la fenêtre. |
+
+## 5. Points à vérifier
+
+- Production inaccessible : contrôler les doublons, les statuts et les identifiants avant toute saisie.
+- Conseil fédéral écologiste du 26 novembre : aucune décision finale vérifiée dans les sources admissibles retrouvées ; ne pas déduire de retrait ou ralliement de Marine Tondelier.
+- Rencontre Larcher du 30 novembre : hors période, à traiter dans la prochaine édition.
+- Vérifier le texte intégral du projet ultramarin et les mesures précises auprès du RN.
+- Couverture institutionnelle, débats et Shift Project non exhaustive ; aucun nouveau fait retenu ne signifie pas absence de fait.
+- Vérifier la représentation des valeurs censurées (<1 %) dans le modèle de données avant import du sondage.
+
+## 6. Arbitrages suggérés
+
+Comparateur : aucun changement sans vérification des trois dernières enquêtes et des groupes parlementaires. Aucun nouveau débat proposé. Erratum de la version provisoire : la réunion du 26 novembre avait déjà été reportée le 23 ; corriger l'agenda, sans présenter la réunion comme tenue. Aucun SQL.
+
+## 7. Sources consultées le 30 novembre 2026
+
+- S1 — LCP, 27/11, niveau 3 : [Pouvoir d'achat, sécurité, aller-retour dans l'Hexagone: Ce que promet Marine Le Pen aux outre-mer pour 2027](https://lcp.fr/actualites/pouvoir-d-achat-securite-aller-retour-dans-l-hexagone-ce-que-promet-marine-le-pen-aux).
+- S2 — Le Monde, 27/11, niveau 3 : [Présidentielle 2027 : Marine Le Pen prône une « autonomie économique » pour les territoires d’outre-mer et insiste sur leur importance stratégique](https://www.lemonde.fr/election-presidentielle-2027/article/2026/11/27/presidentielle-2027-marine-le-pen-prone-une-autonomie-economique-pour-les-territoires-d-outre-mer-et-insiste-sur-leur-importance-strategique_6815880_6205049.html).
+- S3 — CESE, 26/11, niveau 1 : [Convention citoyenne sur les finances publiques : les citoyens ouvrent leurs travaux au CESE](https://www.lecese.fr/actualites/convention-citoyenne-sur-les-finances-publiques-les-citoyens-ouvrent-leurs-travaux-au-cese).
+- S4 — CESE, calendrier institutionnel, niveau 1 : [Convention citoyenne sur les Finances publiques](https://www.lecese.fr/travaux-du-cese/saisines/convention-citoyenne-sur-les-finances-publiques).
+- S5 — OpinionWay, 26/11, niveau 4 : [Les intentions de vote à l’élection présidentielle de 2027 — 26 novembre 2026 - Vague 5](https://www.opinion-way.com/wp-content/uploads/2026/11/OpinionWay-pour-CNEWS-Les-intentions-de-vote-a-lelection-presidentielle-2027-26-novembre-2026.pdf).
+- S6 — Commission des sondages, 26/11, niveau 1 : [Les intentions de vote à l’élection présidentielle de 2027 — Notice à la commission des sondages](https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf).
+- S7 — Le Figaro, 23/11, niveau 3 : [Présidentielle 2027 : la deuxième réunion en vue d’une primaire entre David Lisnard, Bruno Retailleau et Gabriel Attal reportée](https://www.lefigaro.fr/elections/presidentielles/presidentielle-2027-la-deuxieme-reunion-en-vue-d-une-primaire-entre-david-lisnard-bruno-retailleau-et-gabriel-attal-reportee-20261123).
+- S8 — Europe 1, 23/11, niveau 3 : [Primaire de la droite et du centre : la seconde réunion préparatoire reportée, quels sont les points de blocage ?](https://www.europe1.fr/politique/primaire-de-la-droite-et-du-centre-la-seconde-reunion-preparatoire-reportee-quels-sont-les-points-de-blocage-1243192).
+- S9 — LCP, 23/11, niveau 3 : [Présidentielle: Génération.s officialise son soutien à Jean-Luc Mélenchon](https://lcp.fr/actualites/presidentielle-generations-officialise-son-soutien-a-jean-luc-melenchon-445502).
+- S10 — Europe 1 avec AFP, 28/11, niveau 3 : [Primaire : Gabriel Attal veut que les «modalités de départage» soient fixées avant Noël](https://www.europe1.fr/politique/primaire-gabriel-attal-veut-que-les-modalites-de-departage-soient-fixees-avant-noel-1246873).
+- S11 — Toluna, 23/11, niveau 4 : [Intentions de vote à l’élection présidentielle 2027 - Vague 10](https://tolunacorporate.com/fr/intentions-de-vote-a-lelection-presidentielle-2027-vague-10/).
+- S12 — Commission des sondages, 23/11, niveau 1 : [Notice 10393](https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10393-pres-iv-vague-10-toluna-harris-interactive-23-novembre.pdf).
+- S13 — Commission des sondages, niveau 1 : [espace de consultation des notices](https://commission-des-sondages.fr/notices/).
+- S14 — AMF, 25/11, source directe : [David LISNARD réélu à la présidence de l’AMF avec 72,06 % des voix](https://www.amf.asso.fr/documents-application/43426).
+- S15 — Arcom, niveau 1 : [Accueil](https://www.arcom.fr/), actualités présidentielles datées du 19/11.
+
+## 8. Contrôle
+
+Période clôturée, cinq faits maximum, sources datées, aucune anticipation, aucun import. Contrôle production et couverture exhaustive non acquis. La PR existante est conservée.
+
+---
+
+<details>
+<summary>Archive de la version provisoire du 24 novembre (historique, non applicable au digest clôturé)</summary>
+
 # Veille Repères 2027 · S48 · du 22 au 28 novembre 2026 · provisoire au 24 novembre
 
 Préparée le mardi 24 novembre 2026 selon `docs/prompt-veille.md`.
@@ -199,3 +318,6 @@ Consultation : **24 novembre 2026**.
 - [ ] Recherche complémentaire du 25 au 28 novembre nécessaire pour une version consolidée.
 - [ ] Aucun `saisie.sql` ni `validation.sql` généré dans cette version, l'utilisateur ayant demandé la publication du **.MD** seulement.
 
+
+
+</details>
