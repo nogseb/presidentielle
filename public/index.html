@@ -118,7 +118,7 @@
       <div>
         <p class="eyebrow" style="margin:0 0 6px">Quiz</p>
         <h2>De quelles candidatures êtes-vous proche ?</h2>
-        <p class="small" style="margin-top:6px">15 ou 25 affirmations, un résultat par thème. Première édition avec les candidats de 2022 ; vos réponses restent dans votre navigateur.</p>
+        <p class="small" style="margin-top:6px">15 ou 26 affirmations, un résultat par thème. Édition 2027 avec quinze candidatures déclarées, édition 2022 en archive ; vos réponses restent dans votre navigateur.</p>
       </div>
       <a class="btn" href="#quiz">Faire le quiz</a>
     </div>
@@ -227,11 +227,12 @@
       <h1 id="t-quiz">De quelles candidatures êtes-vous proche ?</h1>
       <p class="lede">Donnez votre avis sur des mesures précises, thème par thème. Le quiz compare vos réponses aux positions documentées des candidats et montre, sur un radar, vos points d'accord avec chacun.</p>
     </div>
-    <div class="notice" id="qz-erreur" hidden><b>Le quiz n'a pas pu être chargé.</b><span>Réessayez dans quelques instants. Les données sont consultables dans <a href="data/quiz-2022.json">data/quiz-2022.json</a>.</span></div>
+    <div class="notice" id="qz-erreur" hidden><b>Le quiz n'a pas pu être chargé.</b><span>Réessayez dans quelques instants. Les données sont consultables dans <a href="data/quiz-2027.json">data/quiz-2027.json</a> et <a href="data/quiz-2022.json">data/quiz-2022.json</a>.</span></div>
     <p class="loading" id="qz-chargement">Chargement du quiz…</p>
     <div class="block" id="qz-accueil" hidden>
+      <div class="seg qz-eds" id="qz-eds" role="group" aria-label="Édition du quiz"></div>
       <div class="panel qz-edition">
-        <p class="eyebrow" style="margin:0" id="qz-ed-titre">Édition 2022</p>
+        <p class="eyebrow" style="margin:0" id="qz-ed-titre">Édition 2027</p>
         <p id="qz-ed-texte"></p>
       </div>
       <ul class="rules">
@@ -338,7 +339,7 @@
       <ul class="rules">
         <li><b>Trois thèmes à la une</b> : environnement, climat et énergie ; transports et mobilités ; numérique, innovation technologique et IA. Ils ouvrent l'accueil et le comparateur.</li>
         <li><b>Débats pour et contre</b> : chaque débat porte sur une mesure précise. Il présente autant d'arguments pour que contre, de longueur comparable, chacun attribué à l'institution ou à l'organisation qui l'avance et renvoyant à sa source. Les candidats sont placés sur une échelle commune en cinq crans, d'après une citation sourcée.</li>
-        <li><b>Quiz</b> : chaque affirmation reprend une mesure débattue, formulée à l'infinitif. Votre réponse et la position de chaque candidat sont placées sur la même échelle en cinq crans ; l'accord vaut 100 % à cran égal et baisse de 25 points par cran d'écart, pondéré par l'importance choisie (×0,5, ×1 ou ×2). Le pourcentage ne porte que sur les affirmations où la position du candidat est documentée ; un candidat n'est classé qu'à partir de cinq affirmations comparables et d'un tiers de vos réponses. Le classement mesure la proximité avec vos réponses, pas la valeur des candidats. La première édition porte sur les douze candidats de 2022, d'après des comparatifs de presse et de think tanks ; l'édition 2027 suivra la publication des programmes.</li>
+        <li><b>Quiz</b> : chaque affirmation reprend une mesure débattue, formulée à l'infinitif. Votre réponse et la position de chaque candidat sont placées sur la même échelle en cinq crans ; l'accord vaut 100 % à cran égal et baisse de 25 points par cran d'écart, pondéré par l'importance choisie (×0,5, ×1 ou ×2). Le pourcentage ne porte que sur les affirmations où la position du candidat est documentée ; un candidat n'est classé qu'à partir de cinq affirmations comparables et d'un tiers de vos réponses. Le classement mesure la proximité avec vos réponses, pas la valeur des candidats. L'édition 2027 porte sur les quinze candidatures testées dans les sondages : chaque position est tirée d'un programme publié, de premières propositions ou d'une déclaration publique datée, relevée dans la presse, un comparateur de programmes ou les documents de campagne ; elle sera complétée à mesure que les programmes paraissent. L'édition 2022, conservée en archive, porte sur les douze candidats de 2022, d'après des comparatifs de presse et de think tanks.</li>
         <li><b>Portraits et biographies</b> : la photo est celle de l'article Wikipédia du candidat, sous licence libre sur Wikimedia Commons, créditée sur chaque fiche. La biographie tient en deux phrases au même gabarit pour tous (fonction actuelle, puis un ou deux jalons), sans appréciation, rédigée d'après une source citée et relue.</li>
         <li id="regle-echiquier"><b>Échiquier politique</b> : l'onglet Candidats place chaque candidature selon la nuance politique de son parti, dans l'ordre de la <a href="https://www.resultats-elections.interieur.gouv.fr/municipales2026/referentiel.html" target="_blank" rel="noopener">grille des nuances du ministère de l'Intérieur</a> (municipales 2026), de l'extrême gauche à l'extrême droite. Un parti doté d'une nuance propre la reçoit ; un parti hors grille reçoit la nuance de sa famille (divers gauche, divers centre, divers droite, écologiste, régionaliste, droite souverainiste, extrême gauche) ; une candidature sans parti ni rattachement établi est affichée hors de l'axe. Le motif de chaque rattachement est indiqué au survol. L'ordre au sein d'une nuance est alphabétique : le placement ne mesure ni la radicalité ni la proximité des programmes.</li>
         <li id="regle-radar"><b>Radar de la semaine</b> : chaque fait de la semaine (point plein) et chacune des cinq prochaines échéances du calendrier (point creux) sont placés sur l'un des huit axes selon leur domaine (candidatures ; règles et calendrier ; programmes ; opinion ; débats de fond ; justice et financement ; médias et numérique ; société civile), puis sur l'un des trois anneaux selon leur portée : au centre, ce qui modifie le champ des candidatures ou les règles du scrutin ; au milieu, un engagement pris par un candidat ; au bord, un signal à suivre. Le classement suit une règle fixe par type de fait, ajustée et relue à la saisie. Le radar ne hiérarchise ni les candidats ni l'importance politique des faits.</li>
@@ -347,7 +348,7 @@
     </div>
     <div class="block">
       <h2>Données ouvertes</h2>
-      <p class="mesure">Toutes les données affichées proviennent d'un seul fichier, <a href="data/site.json">data/site.json</a>, réutilisable sous Licence Ouverte Etalab 2.0. Il est régénéré à chaque validation ; seules les informations relues et sourcées y figurent. Les affirmations et positions du quiz sont dans <a href="data/quiz-2022.json">data/quiz-2022.json</a>, sous la même licence. Les photos restent sous leur licence d'origine (<a href="photos/credits.json">crédits</a>).</p>
+      <p class="mesure">Toutes les données affichées proviennent d'un seul fichier, <a href="data/site.json">data/site.json</a>, réutilisable sous Licence Ouverte Etalab 2.0. Il est régénéré à chaque validation ; seules les informations relues et sourcées y figurent. Les affirmations et positions du quiz sont dans <a href="data/quiz-2027.json">data/quiz-2027.json</a> (édition 2027) et <a href="data/quiz-2022.json">data/quiz-2022.json</a> (archive), sous la même licence. Les photos restent sous leur licence d'origine (<a href="photos/credits.json">crédits</a>).</p>
     </div>
   </section>
 

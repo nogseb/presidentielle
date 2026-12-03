@@ -987,9 +987,12 @@
     }
 
     /* ---------------------------------------------------------------- Quiz
-     * Données : data/quiz-2022.json, chargé à la première ouverture de l'onglet.
+     * Données : data/quiz-2027.json (édition en cours) et data/quiz-2022.json (archive), chargés à la
+     * première ouverture de l'onglet ou au changement d'édition.
      * Les réponses restent en mémoire, dans cette page : rien n'est enregistré ni envoyé. */
-    const QZ = { D: null, promesse: null, version: "court", liste: [], i: 0, rep: {}, imp: {}, sel: [] };
+    const QZ_EDITIONS = [{ k: "2027", l: "Édition 2027" }, { k: "2022", l: "Édition 2022 (archive)" }];
+    const QZ_AVERTISSEMENT = "Ce résultat n'est pas une consigne de vote. Il dépend des affirmations retenues, de leur formulation et des positions documentées pendant la campagne de 2022 ; il ne dit rien des candidatures de 2027.";
+    const QZ = { ed: "2027", cache: {}, D: null, promesse: null, version: "court", liste: [], i: 0, rep: {}, imp: {}, sel: [] };
     const QZ_MIN = 5;                                   // réponses minimales pour un résultat
     const qzEch = v => QZ.D.echelle.find(e => e.v === v) || {};
     const qzCand = id => QZ.D.candidats.find(c => c.id === id);
@@ -1002,11 +1005,18 @@
 
     function quizCharger() {
       if (QZ.promesse) return QZ.promesse;
-      QZ.promesse = fetch("data/quiz-2022.json", { cache: "no-cache" })
-        .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-        .then(d => { QZ.D = d; $("#qz-chargement").hidden = true; renderQuizAccueil(); })
-        .catch(err => { console.error(err); $("#qz-chargement").hidden = true; $("#qz-erreur").hidden = false; });
+      const ed = QZ.ed;
+      $("#qz-erreur").hidden = true;
+      QZ.promesse = (QZ.cache[ed] ? Promise.resolve(QZ.cache[ed]) : fetch(`data/quiz-${ed}.json`, { cache: "no-cache" })
+        .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }))
+        .then(d => { QZ.cache[ed] = d; QZ.D = d; $("#qz-chargement").hidden = true; renderQuizAccueil(); })
+        .catch(err => { console.error(err); QZ.promesse = null; $("#qz-chargement").hidden = true; $("#qz-erreur").hidden = false; });
       return QZ.promesse;
+    }
+    function quizEdition(ed) {
+      if (ed === QZ.ed || !QZ_EDITIONS.some(x => x.k === ed)) return;
+      QZ.ed = ed; QZ.promesse = null; QZ.rep = {}; QZ.imp = {}; QZ.sel = [];
+      quizCharger();
     }
     function quizVue(v) {
       $("#qz-accueil").hidden = v !== "accueil";
@@ -1021,7 +1031,8 @@
     function renderQuizAccueil() {
       const D = QZ.D;
       $("#qz-eyebrow").textContent = "Quiz · " + D.titre.toLowerCase();
-      $("#qz-ed-titre").textContent = D.titre + " · " + D.candidats.length + " candidats";
+      $("#qz-eds").innerHTML = QZ_EDITIONS.map(x => `<button type="button" data-ed="${x.k}" aria-pressed="${x.k === QZ.ed}">${esc(x.l)}</button>`).join("");
+      $("#qz-ed-titre").textContent = D.titre + " · " + D.candidats.length + " candidats" + (D.maj && D.edition !== "2022" ? " · positions au " + fmt(D.maj, { day: "numeric", month: "long", year: "numeric" }) : "");
       $("#qz-ed-texte").textContent = D.presentation;
       const nC = D.questions.filter(q => q.court).length, nT = D.questions.length;
       $("#qz-start").innerHTML = `
@@ -1118,7 +1129,7 @@
       } else {
         const top = R.slice(0, 3);
         const de = r => `${/^[aeiouyéèêâîh]/i.test(r.c.p) ? "d'" : "de "}<b>${esc(qzNom(r.c))}</b> (${r.score} %)`;
-        synth = `<p>Parmi les ${QZ.D.candidats.length} candidats de 2022, vos réponses sont les plus proches des positions ${de(top[0])}${top.length > 1 ? `, puis ${qzListeNoms(top.slice(1).map(de))}` : ""}.</p>`;
+        synth = `<p>Parmi les ${QZ.D.candidats.length} candidats de l'${esc(QZ.D.titre.toLowerCase())}, vos réponses sont les plus proches des positions ${de(top[0])}${top.length > 1 ? `, puis ${qzListeNoms(top.slice(1).map(de))}` : ""}.</p>`;
         if (R.length > 1 && R[0].score - R[1].score < 5) synth += `<p class="small">L'écart entre les deux premiers est faible : une ou deux réponses suffisent à inverser l'ordre.</p>`;
         const t0 = top[0], accords = [], desaccords = [];
         Object.keys(t0.th).forEach(k => { if (t0.th[k] >= 75) accords.push(qzTheme(Number(k))); else if (t0.th[k] <= 25) desaccords.push(qzTheme(Number(k))); });
@@ -1138,7 +1149,7 @@
           <details class="data"><summary>Voir le tableau</summary><div class="tbl" id="qz-table"></div></details>
         </div>` : ""}
         <div class="block"><h2>Vos réponses et les positions relevées</h2><div class="qz-det">${quizDetail(S)}</div></div>
-        <blockquote>Ce résultat n'est pas une consigne de vote. Il dépend des affirmations retenues, de leur formulation et des positions documentées pendant la campagne de 2022 ; il ne dit rien des candidatures de 2027. Méthode de calcul : voir la page <a href="#methode">Méthode</a>.</blockquote>
+        <blockquote>${esc(QZ.D.avertissement || QZ_AVERTISSEMENT)} Méthode de calcul : voir la page <a href="#methode">Méthode</a>.</blockquote>
         <div class="qz-actions">
           <button type="button" class="btn sec" data-nav="revoir">Revoir mes réponses</button>
           ${QZ.version === "court" ? `<button type="button" class="btn sec" data-nav="complet">Continuer avec la version complète</button>` : ""}
@@ -1199,6 +1210,7 @@
     }
 
     $("#qz-start").addEventListener("click", e => { const b = e.target.closest("button[data-qz]"); if (b) quizDemarrer(b.dataset.qz, false); });
+    $("#qz-eds").addEventListener("click", e => { const b = e.target.closest("button[data-ed]"); if (b) quizEdition(b.dataset.ed); });
     $("#qz-question").addEventListener("click", e => {
       const b = e.target.closest("button");
       if (!b || b.disabled) return;
