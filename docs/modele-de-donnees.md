@@ -76,16 +76,17 @@ MySQL est la source de vérité. Le site public ne lit jamais la base : il lit `
 | `debats` | `echelle` (5 crans, libellés) et `liste[]` : `id`, `th` thème, `q` mesure, `c` nom court, `ctx`, `ctxSrc`, `chiffre` (`v`, `l`, `src`), `var`, `shift`, `pour[]` et `contre[]` (`t`, `qui`, `src`), `pos` par candidat (`e` cran, `cit`, `src`, ou `na`) |
 | `shift` | `nom`, `qui`, `demande`, `finance`, `financeSrc`, `hatvp`, `dispositifs`, `livre` (`t`, `ed`, `d`, `src`), `chapitres[]` (`n` numéro, `t` titre, `p` page, `pa` partie, `pat` titre de la partie, `th` thème), `chantiers[]` (`id`, `l`, `dom` domaine, `th` thème, `chap` numéro de chapitre), `etats`, `src` |
 
-## Contrat JSON du quiz (`data/quiz-2022.json`, version 1)
+## Contrat JSON du quiz (`data/quiz-2027.json` et `data/quiz-2022.json`, version 1)
 
-Fichier versionné dans le dépôt, hors base, contrôlé par `outils/quiz/verifier.mjs` à chaque push. Chargé par la page à la première ouverture de l'onglet Quiz ; les réponses des visiteurs ne quittent pas leur navigateur.
+Deux éditions, même contrat : `quiz-2027.json`, édition en cours, affichée par défaut ; `quiz-2022.json`, archive figée. Fichiers versionnés dans le dépôt, hors base, contrôlés par `outils/quiz/verifier.mjs` à chaque push. Chargés par la page à la première ouverture de l'onglet Quiz ou au changement d'édition ; les réponses des visiteurs ne quittent pas leur navigateur. `quiz-2027.json` est produit par `outils/quiz/construire-2027.py`, qui fait foi : modifier le script, puis le relancer.
 
 | Clé | Contenu |
 | --- | --- |
-| `version`, `edition`, `titre`, `maj`, `presentation` | identification de l'édition (2022 : candidats du premier tour de 2022) |
+| `version`, `edition`, `titre`, `maj`, `presentation` | identification de l'édition (2022 : candidats du premier tour de 2022 ; 2027 : candidatures testées dans les sondages, positions à la date `maj`) |
+| `avertissement` | facultatif : texte affiché sous les résultats (à défaut, celui de l'édition 2022) |
 | `echelle` | 5 crans de −2 à 2 : `rep` libellé de réponse du visiteur, `pos` libellé de la position d'un candidat |
 | `importance` | `k`, `l` libellé, `w` poids (0,5 ; 1 ; 2) |
-| `candidats` | `id`, `p` prénom, `n` nom, `parti`, dans l'ordre officiel du premier tour |
+| `candidats` | `id`, `p` prénom, `n` nom, `parti`, dans l'ordre officiel du premier tour (2022) ou alphabétique tant que la liste officielle n'est pas publiée (2027) |
 | `sources` | par clé : `e` éditeur, `t` titre exact, `d` date (AAAA-MM-JJ ou AAAA-MM), `u` URL |
 | `questions[]` | `id`, `th` thème (1 à 15), `q` affirmation à l'infinitif, `court` (une par thème, version courte), `pos` par candidat : `e` cran, `x` position relevée, `src` clé de source ; ou `na: true` (absence de proposition constatée par la source) |
 

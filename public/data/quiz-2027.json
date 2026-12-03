@@ -1,0 +1,1205 @@
+{
+ "version": 1,
+ "edition": "2027",
+ "titre": "Édition 2027",
+ "maj": "2026-12-03",
+ "presentation": "Les quinze candidatures testées dans les sondages et les positions relevées au 3 décembre 2026 dans leurs programmes, leurs premières propositions ou leurs déclarations publiques, chacune avec sa source. Aucune candidature n'est officielle avant la liste du Conseil constitutionnel, au plus tard le 26 mars 2027. Beaucoup de programmes restent à paraître : une position absente n'est pas comptée, et Natacha Polony comme Teddy Riner n'ont encore aucune position relevée sur ces affirmations.",
+ "avertissement": "Ce résultat n'est pas une consigne de vote. Il dépend des affirmations retenues, de leur formulation et des positions documentées au 3 décembre 2026, alors que la plupart des programmes ne sont pas encore publiés ; il évoluera avec la campagne.",
+ "echelle": [
+  {
+   "v": -2,
+   "rep": "Pas du tout d'accord",
+   "pos": "Contre"
+  },
+  {
+   "v": -1,
+   "rep": "Plutôt pas d'accord",
+   "pos": "Plutôt contre"
+  },
+  {
+   "v": 0,
+   "rep": "Partagé",
+   "pos": "Nuancé"
+  },
+  {
+   "v": 1,
+   "rep": "Plutôt d'accord",
+   "pos": "Plutôt pour"
+  },
+  {
+   "v": 2,
+   "rep": "Tout à fait d'accord",
+   "pos": "Pour"
+  }
+ ],
+ "importance": [
+  {
+   "k": "peu",
+   "l": "Secondaire",
+   "w": 0.5
+  },
+  {
+   "k": "normal",
+   "l": "Normale",
+   "w": 1
+  },
+  {
+   "k": "fort",
+   "l": "Essentielle",
+   "w": 2
+  }
+ ],
+ "candidats": [
+  {
+   "id": "arthaud",
+   "p": "Nathalie",
+   "n": "Arthaud",
+   "parti": "Lutte ouvrière"
+  },
+  {
+   "id": "attal",
+   "p": "Gabriel",
+   "n": "Attal",
+   "parti": "Renaissance"
+  },
+  {
+   "id": "dupont-aignan",
+   "p": "Nicolas",
+   "n": "Dupont-Aignan",
+   "parti": "Debout la France"
+  },
+  {
+   "id": "glucksmann",
+   "p": "Raphaël",
+   "n": "Glucksmann",
+   "parti": "Place publique"
+  },
+  {
+   "id": "le-pen",
+   "p": "Marine",
+   "n": "Le Pen",
+   "parti": "Rassemblement national"
+  },
+  {
+   "id": "lisnard",
+   "p": "David",
+   "n": "Lisnard",
+   "parti": "Nouvelle Énergie"
+  },
+  {
+   "id": "melenchon",
+   "p": "Jean-Luc",
+   "n": "Mélenchon",
+   "parti": "La France insoumise"
+  },
+  {
+   "id": "philippe",
+   "p": "Édouard",
+   "n": "Philippe",
+   "parti": "Horizons"
+  },
+  {
+   "id": "polony",
+   "p": "Natacha",
+   "n": "Polony",
+   "parti": "Sans parti"
+  },
+  {
+   "id": "retailleau",
+   "p": "Bruno",
+   "n": "Retailleau",
+   "parti": "Les Républicains"
+  },
+  {
+   "id": "riner",
+   "p": "Teddy",
+   "n": "Riner",
+   "parti": "Sans parti"
+  },
+  {
+   "id": "roussel",
+   "p": "Fabien",
+   "n": "Roussel",
+   "parti": "Parti communiste français"
+  },
+  {
+   "id": "tondelier",
+   "p": "Marine",
+   "n": "Tondelier",
+   "parti": "Les Écologistes"
+  },
+  {
+   "id": "villepin",
+   "p": "Dominique",
+   "n": "de Villepin",
+   "parti": "La France humaniste"
+  },
+  {
+   "id": "zemmour",
+   "p": "Éric",
+   "n": "Zemmour",
+   "parti": "Reconquête !"
+  }
+ ],
+ "sources": {
+  "ifrap": {
+   "e": "Fondation iFRAP",
+   "t": "Présidentielle 2027 - Comparateur de programmes",
+   "d": "2026-12",
+   "u": "https://www.ifrap.org/comparateurs/presidentielle-2027"
+  },
+  "ps-retraites": {
+   "e": "Public Sénat",
+   "t": "Reculer ou avancer l'âge légal, avec ou sans capitalisation : ce que proposent les principaux candidats à l'élection présidentielle sur les retraites",
+   "d": "2026-09-30",
+   "u": "https://www.publicsenat.fr/actualites/politique/reculer-ou-avancer-lage-legal-avec-ou-sans-capitalisation-ce-que-proposent-les-principaux-candidats-a-lelection-presidentielle-sur-les-retraites"
+  },
+  "lcp-retraites": {
+   "e": "LCP",
+   "t": "Présidentielle: que proposent les candidats à l'Élysée sur les retraites?",
+   "d": "2026-09-16",
+   "u": "https://lcp.fr/actualites/presidentielle-que-proposent-les-candidats-a-l-elysee-sur-les-retraites-441751"
+  },
+  "lcp-heritages": {
+   "e": "LCP",
+   "t": "Héritages et droits de succession: que proposent les candidats à l'élection présidentielle?",
+   "d": "2026-08-27",
+   "u": "https://lcp.fr/actualites/heritages-et-droits-de-succession-que-proposent-les-candidats-a-l-election"
+  },
+  "lcp-parcoursup": {
+   "e": "LCP",
+   "t": "Parcoursup: suppression, remplacement, réforme... Ce que proposent les candidats à la présidentielle",
+   "d": "2026-10-26",
+   "u": "https://lcp.fr/actualites/parcoursup-suppression-remplacement-reforme-ce-que-proposent-les-candidats-a-la"
+  },
+  "lcp-melenchon": {
+   "e": "LCP",
+   "t": "Présidentielle 2027: ce qui change dans le nouveau programme de Jean-Luc Mélenchon",
+   "d": "2026-11-06",
+   "u": "https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841"
+  },
+  "ps-philippe": {
+   "e": "Public Sénat",
+   "t": "Capitalisation, suppression de 250.000 postes de fonctionnaires, autonomie des écoles, fin des 35 heures, aides pour les familles : Edouard Philippe présente son projet « massif et sérieux »",
+   "d": "2026-11-18",
+   "u": "https://www.publicsenat.fr/actualites/politique/capitalisation-suppression-de-250-000-postes-de-fonctionnaires-autonomie-des-ecoles-fin-des-35-heures-aides-pour-les-familles-edouard-philippe-presente-son-projet-massif-et"
+  },
+  "ps-retailleau": {
+   "e": "Public Sénat",
+   "t": "Présidentielle 2027 : « Bruno Retailleau propose une révolution copernicienne » dans laquelle « la Constitution ne serait plus le bouclier » qui protège les institutions, relèvent les juristes",
+   "d": "2026-09-03",
+   "u": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-bruno-retailleau-propose-une-revolution-copernicienne-dans-laquelle-la-constitution-ne-serait-plus-le-bouclier-qui-prote"
+  },
+  "capital-glucksmann": {
+   "e": "Capital",
+   "t": "Raphaël Glucksmann lâche la taxe Zucman ? Ce qu'il réserve à la place aux très grandes fortunes",
+   "d": "2026-11-19",
+   "u": "https://fr.finance.yahoo.com/actualites/rapha%C3%ABl-glucksmann-l%C3%A2che-taxe-zucman-111344845.html"
+  },
+  "swipe-zucman": {
+   "e": "Swipe Your President",
+   "t": "Instaurer la taxe Zucman : qui est pour, qui est contre en 2027 ?",
+   "d": "2026-11-23",
+   "u": "https://swipeyourpresident.com/sujets/taxe-zucman"
+  },
+  "egora-sante": {
+   "e": "Egora",
+   "t": "Déserts médicaux, hôpital, AME... Huit candidats à la présidentielle dévoilent leurs mesures pour la santé",
+   "d": "2026-11-12",
+   "u": "https://www.egora.fr/actus-pro/politiques/deserts-medicaux-hopital-ame-huit-candidats-la-presidentielle-devoilent-leurs"
+  },
+  "qdm-lfi": {
+   "e": "Le Quotidien du Médecin",
+   "t": "Exercice libéral, rémunérations, hôpital : ce que le programme santé de LFI prévoit pour les médecins",
+   "d": "2026-11-09",
+   "u": "https://www.lequotidiendumedecin.fr/liberal-soins-de-ville/exercice-liberal-remunerations-hopital-ce-que-le-programme-sante-de-lfi-prevoit-pour-les-medecins"
+  },
+  "wud-philippe": {
+   "e": "What's up doc",
+   "t": "Présidentielle 2027 : une semaine par an en désert médical, 14 000 médecins formés par an… Ce que propose Édouard Philippe pour la santé et les médecins",
+   "d": "2026-11-26",
+   "u": "https://www.whatsupdoc-lemag.fr/article/presidentielle-2027-une-semaine-par-en-desert-medical-14-000-medecins-formes-par-ce-que"
+  },
+  "tle-philippe": {
+   "e": "Toute l'Europe",
+   "t": "Programmes de la présidentielle 2027 : l'Europe combative d'Édouard Philippe",
+   "d": "2026-12-01",
+   "u": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-combative-d-edouard-philippe/"
+  },
+  "tle-melenchon": {
+   "e": "Toute l'Europe",
+   "t": "Programmes de la présidentielle 2027 : l'Europe en confrontation de Jean-Luc Mélenchon",
+   "d": "2026-12-02",
+   "u": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-en-confrontation-de-jean-luc-melenchon/"
+  },
+  "reussir-agri": {
+   "e": "Réussir",
+   "t": "Présidentielle 2027 : quelles propositions des candidats sur l'installation et la viabilité des exploitations agricoles ?",
+   "d": "2026-12-02",
+   "u": "https://www.reussir.fr/articles/presidentielle-2027-quelles-propositions-des-candidats-sur-linstallation-et-la-viabilite"
+  },
+  "ps-le-pen-proportionnelle": {
+   "e": "Public Sénat",
+   "t": "Législatives : Marine Le Pen prête à « défendre » le retour de la proportionnelle intégrale de 1986",
+   "d": "2025-04-30",
+   "u": "https://www.publicsenat.fr/actualites/politique/legislatives-marine-le-pen-prete-a-defendre-le-retour-la-proportionnelle-integrale-de-1986-0"
+  },
+  "ne-lisnard-peines": {
+   "e": "Nouvelle Énergie",
+   "t": "Quel candidat à la présidentielle 2027 veut que les peines soient réellement exécutées ?",
+   "d": "2026-11-27",
+   "u": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-que-les-peines-soient-reellement-executees/"
+  },
+  "influencia-audiovisuel": {
+   "e": "INfluencia",
+   "t": "Avenir de l'audiovisuel : les propositions très contrastées des candidats à la présidentielle",
+   "d": "2026-11-26",
+   "u": "https://www.influencia.net/articles/avenir-de-laudiovisuel-les-propositions-tres-contrastees-des-candidats-a-la-presidentielles"
+  },
+  "satellifacts-rn": {
+   "e": "Satellifacts",
+   "t": "Présidentielle 2027 : le RN confirme sa volonté de privatiser l'audiovisuel public",
+   "d": "2026-10-07",
+   "u": "https://www.satellifacts.com/news/actualite/presidentielle-2027-le-rn-confirme-sa-volonte-de-privatiser-l-audiovisuel-public"
+  }
+ },
+ "questions": [
+  {
+   "id": "smic-1500",
+   "th": 1,
+   "court": true,
+   "q": "Porter le SMIC au-delà de 1 500 € net par mois.",
+   "pos": {
+    "arthaud": {
+     "e": 2,
+     "x": "SMIC à 2 200 € net, indexé sur l'inflation",
+     "src": "ifrap"
+    },
+    "dupont-aignan": {
+     "e": 2,
+     "x": "SMIC à 1 600 € net, financé par une baisse des cotisations salariales",
+     "src": "ifrap"
+    },
+    "glucksmann": {
+     "e": 2,
+     "x": "SMIC à 1 700 € net",
+     "src": "ifrap"
+    },
+    "melenchon": {
+     "e": 2,
+     "x": "SMIC à 1 700 € net, immédiatement",
+     "src": "lcp-melenchon"
+    },
+    "roussel": {
+     "e": 2,
+     "x": "SMIC à 2 200 € brut",
+     "src": "ifrap"
+    },
+    "tondelier": {
+     "e": 2,
+     "x": "SMIC à 2 000 € brut dès 2027",
+     "src": "ifrap"
+    },
+    "attal": {
+     "na": true,
+     "x": "Pas de hausse du SMIC parmi ses propositions ; suppression de la CSG sur les salaires, soit environ 250 € net de plus par mois",
+     "src": "ifrap"
+    },
+    "le-pen": {
+     "na": true,
+     "x": "Pas de hausse du SMIC parmi ses propositions ; défiscalisation des heures supplémentaires et exonération d'impôt pour les jeunes actifs",
+     "src": "ifrap"
+    },
+    "philippe": {
+     "na": true,
+     "x": "Pas de hausse du SMIC parmi ses propositions ; heures supplémentaires défiscalisées au-delà de 35 heures",
+     "src": "ifrap"
+    },
+    "retailleau": {
+     "na": true,
+     "x": "Pas de hausse du SMIC parmi ses propositions ; 500 € par an pour les salariés par une baisse des cotisations",
+     "src": "ifrap"
+    },
+    "zemmour": {
+     "na": true,
+     "x": "Pas de hausse du SMIC parmi ses propositions ; suppression de la CSG pour rapprocher le salaire net du brut",
+     "src": "ifrap"
+    }
+   }
+  },
+  {
+   "id": "heritages",
+   "th": 2,
+   "q": "Taxer davantage les très gros héritages.",
+   "pos": {
+    "melenchon": {
+     "e": 2,
+     "x": "Hausse de la taxation des héritages au-delà de 12 millions d'euros",
+     "src": "lcp-heritages"
+    },
+    "glucksmann": {
+     "e": 2,
+     "x": "Taxer les « méga-héritages » des 1 % les plus riches, pour 15 milliards d'euros",
+     "src": "lcp-heritages"
+    },
+    "tondelier": {
+     "e": 2,
+     "x": "Contribution de 10 % sur les héritages au-delà de 4 millions d'euros, et 10 % de plus au-delà de 13 millions ; pacte Dutreil réduit",
+     "src": "lcp-heritages"
+    },
+    "attal": {
+     "e": -2,
+     "x": "Contre une hausse ; taxer moins les héritages pour aider les jeunes à acheter leur logement",
+     "src": "lcp-heritages"
+    },
+    "le-pen": {
+     "e": -2,
+     "x": "Supprimer les droits de succession en ligne directe pour les ménages modestes et les classes moyennes ; abattement sur les donations porté à 100 000 €",
+     "src": "lcp-heritages"
+    },
+    "philippe": {
+     "e": -2,
+     "x": "Contre une hausse ; relever fortement les plafonds de donation pendant trois ans",
+     "src": "lcp-heritages"
+    },
+    "retailleau": {
+     "e": -2,
+     "x": "Baisser les droits de succession",
+     "src": "lcp-heritages"
+    }
+   }
+  },
+  {
+   "id": "taxe-zucman",
+   "th": 2,
+   "court": true,
+   "q": "Instaurer la taxe Zucman, un impôt minimal de 2 % sur les patrimoines de plus de 100 millions d'euros.",
+   "pos": {
+    "melenchon": {
+     "e": 2,
+     "x": "Taxe Zucman maintenue au programme, avec le rétablissement d'un ISF à volet climatique",
+     "src": "lcp-melenchon"
+    },
+    "tondelier": {
+     "e": 2,
+     "x": "Inscrite au programme des Écologistes, « Pour une prospérité écologique »",
+     "src": "swipe-zucman"
+    },
+    "glucksmann": {
+     "e": 0,
+     "x": "Ne reprend pas la taxe Zucman ; propose à la place une contribution exceptionnelle de 5 % sur les patrimoines de plus de 100 millions d'euros",
+     "src": "capital-glucksmann"
+    },
+    "villepin": {
+     "e": -1,
+     "x": "Contre la taxe Zucman, pour le retour de l'impôt sur la fortune",
+     "src": "swipe-zucman"
+    },
+    "attal": {
+     "e": -2,
+     "x": "Contre, selon son vote à l'Assemblée nationale du 20 février 2025",
+     "src": "swipe-zucman"
+    },
+    "lisnard": {
+     "e": -2,
+     "x": "Contre : « Taxe Zucman ou les habits neufs du vieux collectivisme »",
+     "src": "swipe-zucman"
+    },
+    "zemmour": {
+     "e": -2,
+     "x": "« Ni taxe Zucman ni retour de l'ISF »",
+     "src": "swipe-zucman"
+    }
+   }
+  },
+  {
+   "id": "economies-140",
+   "th": 2,
+   "q": "Réduire la dépense publique d'au moins 140 milliards d'euros d'ici 2032.",
+   "pos": {
+    "attal": {
+     "e": 2,
+     "x": "150 milliards d'euros d'économies sur le quinquennat, déficit sous 3 % avant 2032",
+     "src": "ifrap"
+    },
+    "dupont-aignan": {
+     "e": 2,
+     "x": "Environ 140 milliards d'euros d'économies d'ici 2032",
+     "src": "ifrap"
+    },
+    "le-pen": {
+     "e": 2,
+     "x": "140 milliards d'euros d'économies d'ici 2032, baisse du « train de vie » de l'État",
+     "src": "ifrap"
+    },
+    "lisnard": {
+     "e": 2,
+     "x": "Au moins 200 milliards d'euros d'économies d'ici 2032, dont 80 la première année",
+     "src": "ifrap"
+    },
+    "philippe": {
+     "e": 2,
+     "x": "150 milliards d'euros d'économies d'ici 2032",
+     "src": "ifrap"
+    },
+    "retailleau": {
+     "e": 2,
+     "x": "197 milliards d'euros d'économies d'ici 2032, sans hausse d'impôts",
+     "src": "ifrap"
+    },
+    "zemmour": {
+     "e": 2,
+     "x": "Baisse de 280 milliards d'euros de la dépense publique, avec des baisses d'impôts",
+     "src": "ifrap"
+    },
+    "melenchon": {
+     "e": -1,
+     "x": "Suspendre la limite européenne de 3 % de déficit public",
+     "src": "tle-melenchon"
+    },
+    "glucksmann": {
+     "na": true,
+     "x": "Pas de montant d'économies ; chaque euro supplémentaire justifié par un audit des gaspillages",
+     "src": "ifrap"
+    }
+   }
+  },
+  {
+   "id": "retraite-62",
+   "th": 3,
+   "court": true,
+   "q": "Ramener l'âge légal de départ à la retraite à 62 ans ou moins.",
+   "pos": {
+    "le-pen": {
+     "e": 2,
+     "x": "Retour à 62 ans, 60 ans pour ceux qui ont commencé à travailler avant 20 ans",
+     "src": "ps-retraites"
+    },
+    "melenchon": {
+     "e": 2,
+     "x": "Retraite à 60 ans à taux plein pour 40 annuités",
+     "src": "lcp-melenchon"
+    },
+    "tondelier": {
+     "e": 2,
+     "x": "60 ans pour les carrières longues ou pénibles, 62 ans pour les autres",
+     "src": "lcp-retraites"
+    },
+    "roussel": {
+     "e": 2,
+     "x": "Pas de programme actuel sur les retraites ; son programme de 2022 prévoyait la retraite à 60 ans à taux plein",
+     "src": "lcp-retraites"
+    },
+    "glucksmann": {
+     "e": 1,
+     "x": "Abroger la réforme de 2023, sans fixer d'âge légal",
+     "src": "ps-retraites"
+    },
+    "attal": {
+     "e": -1,
+     "x": "Supprimer l'âge légal au profit de la durée de cotisation, avec décote et surcote",
+     "src": "ps-retraites"
+    },
+    "retailleau": {
+     "e": -2,
+     "x": "Départ possible dès 63 ans avec décote, taux plein à 65 ans",
+     "src": "ps-retraites"
+    },
+    "philippe": {
+     "e": -2,
+     "x": "Âge de départ porté à 65 ans en moins de dix ans, 45 ans de cotisation",
+     "src": "ps-retraites"
+    }
+   }
+  },
+  {
+   "id": "capitalisation",
+   "th": 3,
+   "q": "Introduire une part de capitalisation obligatoire dans les retraites.",
+   "pos": {
+    "philippe": {
+     "e": 2,
+     "x": "Fonds collectif obligatoire en complément de la répartition",
+     "src": "ps-retraites"
+    },
+    "retailleau": {
+     "e": 2,
+     "x": "25 à 30 % des pensions des nouveaux entrants financées par capitalisation",
+     "src": "ps-retraites"
+    },
+    "attal": {
+     "e": 1,
+     "x": "Un « vrai pilier de capitalisation », modalités à préciser",
+     "src": "ps-retraites"
+    },
+    "melenchon": {
+     "e": -2,
+     "x": "Supprimer les avantages fiscaux de la retraite par capitalisation",
+     "src": "lcp-melenchon"
+    }
+   }
+  },
+  {
+   "id": "fin-35h",
+   "th": 3,
+   "q": "Supprimer la durée légale du travail de 35 heures.",
+   "pos": {
+    "philippe": {
+     "e": 2,
+     "x": "Revenir sur les 35 heures",
+     "src": "ps-philippe"
+    },
+    "retailleau": {
+     "e": 2,
+     "x": "Supprimer les 35 heures, heures supplémentaires défiscalisées",
+     "src": "ifrap"
+    },
+    "le-pen": {
+     "e": -1,
+     "x": "Pas d'allongement de la durée hebdomadaire du travail",
+     "src": "ifrap"
+    },
+    "arthaud": {
+     "e": -2,
+     "x": "Réduire le temps de travail sans baisse de salaire",
+     "src": "ifrap"
+    },
+    "melenchon": {
+     "e": -2,
+     "x": "Rétablir effectivement les 35 heures, heures supplémentaires majorées de 25 et 50 %",
+     "src": "ifrap"
+    },
+    "tondelier": {
+     "e": -2,
+     "x": "Semaine de 32 heures sans baisse de salaire dans les métiers pénibles",
+     "src": "ifrap"
+    }
+   }
+  },
+  {
+   "id": "chomage-duree",
+   "th": 3,
+   "q": "Réduire la durée d'indemnisation du chômage.",
+   "pos": {
+    "philippe": {
+     "e": 2,
+     "x": "Indemnisation limitée à 12 mois, sauf pour les seniors",
+     "src": "ps-philippe"
+    },
+    "retailleau": {
+     "e": 2,
+     "x": "Durée d'indemnisation ramenée de 18 à 15 mois",
+     "src": "ifrap"
+    },
+    "attal": {
+     "e": 1,
+     "x": "Durcir les règles de l'assurance chômage",
+     "src": "ifrap"
+    },
+    "lisnard": {
+     "e": 1,
+     "x": "Allocations chômage dégressives",
+     "src": "ifrap"
+    },
+    "glucksmann": {
+     "e": -2,
+     "x": "Abroger la réforme de l'assurance chômage des gouvernements d'Emmanuel Macron",
+     "src": "ifrap"
+    }
+   }
+  },
+  {
+   "id": "ame",
+   "th": 4,
+   "court": true,
+   "q": "Remplacer l'aide médicale d'État (AME) par une aide limitée aux soins urgents.",
+   "pos": {
+    "dupont-aignan": {
+     "e": 2,
+     "x": "Supprimer l'AME",
+     "src": "ifrap"
+    },
+    "le-pen": {
+     "e": 2,
+     "x": "Remplacer l'AME par une aide médicale d'urgence",
+     "src": "ifrap"
+    },
+    "lisnard": {
+     "e": 2,
+     "x": "Remplacer l'AME par une aide d'urgence pour les soins vitaux",
+     "src": "ifrap"
+    },
+    "retailleau": {
+     "e": 2,
+     "x": "Supprimer l'AME, remplacée par une aide médicale d'urgence au panier de soins réduit",
+     "src": "egora-sante"
+    },
+    "zemmour": {
+     "e": 2,
+     "x": "Supprimer l'AME",
+     "src": "ifrap"
+    },
+    "melenchon": {
+     "e": -2,
+     "x": "Intégrer l'AME au régime général de la Sécurité sociale",
+     "src": "ifrap"
+    },
+    "tondelier": {
+     "e": -2,
+     "x": "Garantir l'accès à l'AME et à la protection universelle maladie",
+     "src": "ifrap"
+    }
+   }
+  },
+  {
+   "id": "installation-medecins",
+   "th": 4,
+   "q": "Encadrer la liberté d'installation des médecins pour orienter les installations vers les zones qui en manquent.",
+   "pos": {
+    "melenchon": {
+     "e": 2,
+     "x": "Régulation de l'installation et développement du salariat des médecins",
+     "src": "qdm-lfi"
+    },
+    "tondelier": {
+     "e": 2,
+     "x": "Installation libre en zone sous-dotée, conditionnée au départ d'un autre médecin en zone surdotée",
+     "src": "egora-sante"
+    },
+    "philippe": {
+     "e": 1,
+     "x": "Une semaine par an d'exercice en désert médical pour chaque médecin ; six mois laissés aux médecins libéraux pour proposer une règle d'installation",
+     "src": "wud-philippe"
+    },
+    "retailleau": {
+     "na": true,
+     "x": "Pas de régulation de l'installation ; mise à contribution des médecins retraités et des docteurs juniors",
+     "src": "egora-sante"
+    },
+    "zemmour": {
+     "na": true,
+     "x": "Pas de régulation de l'installation ; fin du numerus clausus et mobilisation des médecins retraités",
+     "src": "egora-sante"
+    }
+   }
+  },
+  {
+   "id": "parcoursup",
+   "th": 5,
+   "court": true,
+   "q": "Supprimer Parcoursup.",
+   "pos": {
+    "melenchon": {
+     "e": 2,
+     "x": "Abolir Parcoursup ; 150 000 places supplémentaires dans le supérieur",
+     "src": "lcp-parcoursup"
+    },
+    "roussel": {
+     "e": 2,
+     "x": "Abroger Parcoursup pour « ouvrir les études à toutes et à tous »",
+     "src": "lcp-parcoursup"
+    },
+    "tondelier": {
+     "e": 2,
+     "x": "Supprimer un « algorithme injuste, opaque »",
+     "src": "lcp-parcoursup"
+    },
+    "glucksmann": {
+     "e": 1,
+     "x": "Le supprimer pour le remplacer, après des états généraux",
+     "src": "lcp-parcoursup"
+    },
+    "retailleau": {
+     "e": 1,
+     "x": "Le remplacer par une nouvelle plateforme, avec une sélection au mérite assumée",
+     "src": "lcp-parcoursup"
+    },
+    "attal": {
+     "e": -1,
+     "x": "Le réformer pour en faire « un outil qui accompagne davantage »",
+     "src": "lcp-parcoursup"
+    },
+    "le-pen": {
+     "e": -1,
+     "x": "Le réformer, avec une « transparence totale » sur les critères",
+     "src": "lcp-parcoursup"
+    },
+    "philippe": {
+     "na": true,
+     "x": "Critique Parcoursup (« stressant ») sans proposer de le supprimer ni de le réformer",
+     "src": "lcp-parcoursup"
+    }
+   }
+  },
+  {
+   "id": "nouveaux-reacteurs",
+   "th": 6,
+   "court": true,
+   "q": "Construire de nouveaux réacteurs nucléaires.",
+   "pos": {
+    "attal": {
+     "e": 2,
+     "x": "14 nouveaux réacteurs, un EPR par an",
+     "src": "ifrap"
+    },
+    "dupont-aignan": {
+     "e": 2,
+     "x": "Accélérer les EPR2 et les petits réacteurs modulaires",
+     "src": "ifrap"
+    },
+    "lisnard": {
+     "e": 2,
+     "x": "Six EPR et des petits réacteurs modulaires, réacteurs prolongés à 60 ans",
+     "src": "ifrap"
+    },
+    "philippe": {
+     "e": 2,
+     "x": "Huit réacteurs de plus que les six annoncés, soit quatorze",
+     "src": "ps-philippe"
+    },
+    "retailleau": {
+     "e": 2,
+     "x": "Huit EPR2 supplémentaires, réacteurs prolongés à 80 ans",
+     "src": "ifrap"
+    },
+    "roussel": {
+     "e": 2,
+     "x": "Vingt EPR2 et douze petits réacteurs",
+     "src": "ifrap"
+    },
+    "zemmour": {
+     "e": 2,
+     "x": "Six nouveaux réacteurs d'ici 2035, quatorze d'ici 2045",
+     "src": "ifrap"
+    },
+    "melenchon": {
+     "e": -2,
+     "x": "Arrêt du programme EPR2, pas de prolongation des réacteurs au-delà de 60 ans, 100 % renouvelables en 2060",
+     "src": "ifrap"
+    },
+    "tondelier": {
+     "e": -2,
+     "x": "Sortie du nucléaire, annulation des programmes EPR2 et petits réacteurs",
+     "src": "ifrap"
+    },
+    "glucksmann": {
+     "na": true,
+     "x": "Prolonger les réacteurs existants ; pas de nouveaux réacteurs parmi ses propositions",
+     "src": "ifrap"
+    }
+   }
+  },
+  {
+   "id": "soutien-renouvelables",
+   "th": 6,
+   "q": "Mettre fin au soutien public au développement des éoliennes et du solaire.",
+   "pos": {
+    "zemmour": {
+     "e": 2,
+     "x": "Supprimer tout soutien public aux énergies renouvelables",
+     "src": "ifrap"
+    },
+    "lisnard": {
+     "e": 1,
+     "x": "Priorité au nucléaire et à l'hydraulique, refus du nouvel appel d'offres d'éolien en mer",
+     "src": "ifrap"
+    },
+    "philippe": {
+     "e": -2,
+     "x": "Soutien renforcé aux énergies renouvelables",
+     "src": "ifrap"
+    },
+    "glucksmann": {
+     "e": -2,
+     "x": "Plan d'investissement dans les renouvelables, production doublée d'ici 2035",
+     "src": "ifrap"
+    },
+    "melenchon": {
+     "e": -2,
+     "x": "45 GW d'éolien en mer en 2050, 100 % renouvelables en 2060",
+     "src": "ifrap"
+    },
+    "tondelier": {
+     "e": -2,
+     "x": "44 % de renouvelables dans l'électricité en 2030",
+     "src": "ifrap"
+    }
+   }
+  },
+  {
+   "id": "normes-agricoles",
+   "th": 7,
+   "court": true,
+   "q": "Alléger les normes environnementales imposées aux agriculteurs.",
+   "pos": {
+    "philippe": {
+     "e": 2,
+     "x": "« Zéro surtransposition agricole » des règles européennes",
+     "src": "tle-philippe"
+    },
+    "retailleau": {
+     "e": 1,
+     "x": "Réduire les charges réglementaires, selon son représentant Julien Dive",
+     "src": "reussir-agri"
+    },
+    "melenchon": {
+     "e": -2,
+     "x": "Contre les paquets de simplification « Omnibus », jugés dérégulateurs ; politique agricole commune réorientée vers l'agroécologie",
+     "src": "tle-melenchon"
+    }
+   }
+  },
+  {
+   "id": "peines-planchers",
+   "th": 8,
+   "court": true,
+   "q": "Rétablir les peines planchers pour les récidivistes.",
+   "pos": {
+    "lisnard": {
+     "e": 2,
+     "x": "Rétablir les peines planchers pour les récidivistes ; 20 000 places de prison",
+     "src": "ne-lisnard-peines"
+    },
+    "philippe": {
+     "e": 2,
+     "x": "Rétablir les peines planchers ; 30 000 places de prison",
+     "src": "ps-philippe"
+    },
+    "retailleau": {
+     "e": 2,
+     "x": "Rendre obligatoires certaines peines minimales",
+     "src": "ps-retailleau"
+    }
+   }
+  },
+  {
+   "id": "droit-du-sol",
+   "th": 9,
+   "court": true,
+   "q": "Supprimer le droit du sol.",
+   "pos": {
+    "dupont-aignan": {
+     "e": 2,
+     "x": "Fin du droit du sol par référendum",
+     "src": "ifrap"
+    },
+    "le-pen": {
+     "e": 2,
+     "x": "Référendum constitutionnel sur l'immigration, dont la fin du droit du sol",
+     "src": "ifrap"
+    },
+    "retailleau": {
+     "e": 2,
+     "x": "« Abolir le droit du sol »",
+     "src": "ps-retailleau"
+    },
+    "zemmour": {
+     "e": 2,
+     "x": "Abolir le droit du sol",
+     "src": "ifrap"
+    },
+    "melenchon": {
+     "e": -2,
+     "x": "Droit du sol intégral",
+     "src": "ifrap"
+    },
+    "tondelier": {
+     "e": -2,
+     "x": "Droit du sol quel que soit le statut des parents",
+     "src": "ifrap"
+    }
+   }
+  },
+  {
+   "id": "regularisation",
+   "th": 9,
+   "q": "Régulariser les travailleurs sans papiers.",
+   "pos": {
+    "glucksmann": {
+     "e": 2,
+     "x": "Régulariser les travailleurs sans papiers, abroger la loi immigration de 2024",
+     "src": "ifrap"
+    },
+    "melenchon": {
+     "e": 2,
+     "x": "Régulariser travailleurs, étudiants et parents d'enfants scolarisés",
+     "src": "ifrap"
+    },
+    "roussel": {
+     "e": 2,
+     "x": "Régulariser tous les travailleurs sans papiers",
+     "src": "ifrap"
+    },
+    "tondelier": {
+     "e": 2,
+     "x": "Régulariser travailleurs, étudiants et parents",
+     "src": "ifrap"
+    },
+    "philippe": {
+     "e": -1,
+     "x": "« Verrou Schengen » contre les régularisations massives sans accord des partenaires européens ; immigration légale divisée par deux",
+     "src": "tle-philippe"
+    },
+    "dupont-aignan": {
+     "e": -2,
+     "x": "Supprimer les régularisations",
+     "src": "ifrap"
+    },
+    "le-pen": {
+     "e": -2,
+     "x": "Aucune régularisation",
+     "src": "ifrap"
+    },
+    "lisnard": {
+     "e": -2,
+     "x": "Aucune régularisation",
+     "src": "ifrap"
+    },
+    "retailleau": {
+     "e": -2,
+     "x": "Fin des régularisations par le travail",
+     "src": "ifrap"
+    }
+   }
+  },
+  {
+   "id": "ukraine-aide",
+   "th": 10,
+   "court": true,
+   "q": "Poursuivre l'aide militaire à l'Ukraine.",
+   "pos": {
+    "glucksmann": {
+     "e": 2,
+     "x": "Augmenter fortement l'aide militaire, saisir les avoirs russes gelés",
+     "src": "ifrap"
+    },
+    "philippe": {
+     "e": 2,
+     "x": "Rester aux côtés de l'Ukraine, avec un soutien financier et opérationnel",
+     "src": "tle-philippe"
+    },
+    "tondelier": {
+     "e": 2,
+     "x": "Soutien militaire complet : frappes à longue portée, défense aérienne, renseignement",
+     "src": "ifrap"
+    },
+    "lisnard": {
+     "e": 1,
+     "x": "Maintenir le soutien à l'Ukraine, puis préparer la reconstruction",
+     "src": "ifrap"
+    },
+    "retailleau": {
+     "e": 1,
+     "x": "Maintenir l'aide à l'Ukraine à son niveau actuel",
+     "src": "ifrap"
+    },
+    "melenchon": {
+     "e": -1,
+     "x": "Cessez-le-feu et négociations ; opposé aux livraisons de missiles à longue portée",
+     "src": "tle-melenchon"
+    },
+    "roussel": {
+     "e": -2,
+     "x": "Ni armes ni soldats français, seulement la diplomatie sous l'égide de l'ONU",
+     "src": "ifrap"
+    }
+   }
+  },
+  {
+   "id": "otan",
+   "th": 10,
+   "q": "Quitter le commandement intégré de l'OTAN.",
+   "pos": {
+    "dupont-aignan": {
+     "e": 2,
+     "x": "Quitter le commandement intégré de l'OTAN",
+     "src": "ifrap"
+    },
+    "melenchon": {
+     "e": 2,
+     "x": "Sortie immédiate du commandement intégré, puis sortie progressive de l'Alliance",
+     "src": "tle-melenchon"
+    },
+    "roussel": {
+     "e": 2,
+     "x": "Quitter l'OTAN",
+     "src": "ifrap"
+    },
+    "villepin": {
+     "e": -1,
+     "x": "Réformer l'OTAN autour d'un pilier européen",
+     "src": "ifrap"
+    }
+   }
+  },
+  {
+   "id": "service-national",
+   "th": 10,
+   "q": "Rétablir un service national obligatoire.",
+   "pos": {
+    "dupont-aignan": {
+     "e": 2,
+     "x": "Service national civique obligatoire de trois mois, option militaire d'un an",
+     "src": "ifrap"
+    },
+    "melenchon": {
+     "e": 2,
+     "x": "« Conscription citoyenne écologique » obligatoire pour les moins de 25 ans, payée au SMIC",
+     "src": "lcp-melenchon"
+    },
+    "philippe": {
+     "e": 2,
+     "x": "Service national obligatoire, militaire ou civique ; 250 000 réservistes",
+     "src": "ifrap"
+    },
+    "retailleau": {
+     "e": 2,
+     "x": "Service militaire obligatoire sélectif",
+     "src": "ifrap"
+    }
+   }
+  },
+  {
+   "id": "ric",
+   "th": 11,
+   "court": true,
+   "q": "Permettre aux citoyens de déclencher eux-mêmes un référendum.",
+   "pos": {
+    "glucksmann": {
+     "e": 2,
+     "x": "Droit d'initiative citoyenne pour des référendums locaux et nationaux",
+     "src": "ifrap"
+    },
+    "melenchon": {
+     "e": 2,
+     "x": "Créer le référendum d'initiative citoyenne (RIC)",
+     "src": "ifrap"
+    },
+    "tondelier": {
+     "e": 2,
+     "x": "RIC propositionnel ou abrogatif, après contrôle de constitutionnalité",
+     "src": "ifrap"
+    },
+    "retailleau": {
+     "e": 1,
+     "x": "Abaisser à 2,5 millions de signatures le seuil du référendum d'initiative partagée",
+     "src": "ps-retailleau"
+    }
+   }
+  },
+  {
+   "id": "proportionnelle",
+   "th": 11,
+   "q": "Élire les députés à la proportionnelle.",
+   "pos": {
+    "melenchon": {
+     "e": 2,
+     "x": "Proportionnelle à l'Assemblée nationale, dans une VIe République",
+     "src": "lcp-melenchon"
+    },
+    "tondelier": {
+     "e": 2,
+     "x": "Proportionnelle intégrale, sans prime majoritaire",
+     "src": "ifrap"
+    },
+    "le-pen": {
+     "e": 1,
+     "x": "Proportionnelle par département, avec une prime majoritaire pour la liste arrivée en tête",
+     "src": "ps-le-pen-proportionnelle"
+    }
+   }
+  },
+  {
+   "id": "protection-commerciale",
+   "th": 12,
+   "court": true,
+   "q": "Protéger le marché européen des importations jugées déloyales, notamment chinoises, par des droits de douane ou des quotas.",
+   "pos": {
+    "attal": {
+     "e": 2,
+     "x": "Droits de douane ciblés sur les produits chinois vendus sous leur coût, contrôle strict des investissements chinois",
+     "src": "ifrap"
+    },
+    "melenchon": {
+     "e": 2,
+     "x": "« Protectionnisme écologique et solidaire », taxe kilométrique aux frontières de l'Union",
+     "src": "tle-melenchon"
+    },
+    "philippe": {
+     "e": 2,
+     "x": "Transferts de technologie, quotas de production et coentreprises imposés face à la concurrence chinoise",
+     "src": "tle-philippe"
+    }
+   }
+  },
+  {
+   "id": "carburants",
+   "th": 13,
+   "court": true,
+   "q": "Baisser le prix des carburants, par une baisse des taxes ou un plafonnement.",
+   "pos": {
+    "dupont-aignan": {
+     "e": 2,
+     "x": "Baisser de 40 centimes le prix des carburants",
+     "src": "ifrap"
+    },
+    "le-pen": {
+     "e": 2,
+     "x": "TVA sur l'énergie et les carburants ramenée de 20 % à 5,5 %",
+     "src": "ifrap"
+    },
+    "villepin": {
+     "e": 2,
+     "x": "Prix des carburants plafonné à 2,50 € le litre, objectif 1,75 €",
+     "src": "ifrap"
+    }
+   }
+  },
+  {
+   "id": "encadrement-ia",
+   "th": 14,
+   "court": true,
+   "q": "Encadrer l'intelligence artificielle plus strictement que ne le prévoient les règles européennes actuelles.",
+   "pos": {
+    "melenchon": {
+     "e": 2,
+     "x": "Autorité nationale d'autorisation des IA « à haut risque », interdiction des IA simulant une relation affective",
+     "src": "lcp-melenchon"
+    },
+    "villepin": {
+     "e": 1,
+     "x": "Traité de l'ONU sur la sécurité de l'IA, interdiction des armes létales autonomes",
+     "src": "ifrap"
+    },
+    "philippe": {
+     "e": -1,
+     "x": "Simplifier le cadre juridique européen de l'IA, en gardant ses règles éthiques",
+     "src": "tle-philippe"
+    }
+   }
+  },
+  {
+   "id": "audiovisuel-public",
+   "th": 15,
+   "court": true,
+   "q": "Privatiser l'audiovisuel public.",
+   "pos": {
+    "le-pen": {
+     "e": 2,
+     "x": "Financement de l'audiovisuel public réduit « dans la perspective de sa privatisation »",
+     "src": "satellifacts-rn"
+    },
+    "zemmour": {
+     "e": 2,
+     "x": "Privatiser l'audiovisuel public",
+     "src": "ifrap"
+    },
+    "philippe": {
+     "e": -2,
+     "x": "Contre la privatisation, selon son représentant Jérémy Patrier-Leitus ; rapprochement des sociétés publiques envisagé",
+     "src": "influencia-audiovisuel"
+    }
+   }
+  }
+ ]
+}

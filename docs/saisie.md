@@ -168,11 +168,11 @@ Le serveur n'exécute que le fichier déposé par le workflow, en une seule tran
 
 ### Faire évoluer le quiz
 
-Le quiz ne passe pas par phpMyAdmin : il lit `public/data/quiz-2022.json`, modifiable directement dans GitHub (crayon « Edit this file »). Le workflow Contrôler vérifie le fichier ; le déploiement le publie.
+Le quiz ne passe pas par phpMyAdmin. Il propose deux éditions : `public/data/quiz-2027.json`, affichée par défaut, et `public/data/quiz-2022.json`, archive à ne plus modifier. L'édition 2027 est construite par `outils/quiz/construire-2027.py` : on y modifie affirmations, positions et sources, puis `python3 outils/quiz/construire-2027.py` régénère le JSON. Le workflow Contrôler vérifie les deux fichiers ; le déploiement les publie.
 
 - **Corriger une position** : modifier `e` (de −2 à 2), `x` (la position telle que la source la décrit) et `src` (clé d'une entrée de `sources`).
 - **Ajouter une affirmation** : un objet dans `questions`, avec un `id` unique, le thème `th`, l'affirmation à l'infinitif terminée par un point, et au moins trois positions sourcées. `court: true` est réservé à une seule affirmation par thème.
-- **Édition 2027** : à mesure que les programmes paraissent, créer `quiz-2027.json` sur le même modèle, avec les candidats ouverts au comparateur. Les affirmations peuvent reprendre les débats (`debat.proposition`) et les variables pivots, et les positions être tirées de `debat_position` : l'export pourra alors produire ce fichier depuis MySQL, comme `site.json`.
+- **Édition 2027** : créée le 3 décembre 2026 avec les quinze candidatures testées dans les sondages et 26 affirmations. À mesure que les programmes paraissent, compléter les positions dans `outils/quiz/construire-2027.py` (programme publié en priorité, sinon premières propositions ou déclaration publique datée), mettre à jour `maj`, et à la publication de la liste officielle remplacer les candidats par les candidats officiels, dans l'ordre du tirage au sort. À terme, les positions pourront être tirées de `debat_position` et le fichier produit par l'export, comme `site.json`.
 
 ### Passer en phase 2 (liste officielle)
 

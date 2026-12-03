@@ -181,7 +181,7 @@ Biographie : deux phrases (fonction actuelle, puis un ou deux jalons), sans appr
 - Publier, valider à la place de Sébastien, ou modifier une ligne déjà `valide` (une erreur va dans la section erratum du rapport).
 - Inventer une source, une date, un chiffre ou une citation. En cas de doute : section « Points à vérifier ».
 - Demander, lire ou écrire un identifiant de connexion, un mot de passe ou un jeton.
-- Modifier `public/data/quiz-2022.json` (édition historique). Quand trois candidats du comparateur au moins ont publié leur programme, propose dans le rapport des affirmations pour l'édition 2027 du quiz.
+- Modifier `public/data/quiz-2022.json` (édition historique). Pour l'édition 2027 (`outils/quiz/construire-2027.py`), propose dans le rapport les positions nouvelles ou corrigées, sourcées, sans modifier le fichier toi-même.
 - Ouvrir le comparateur complet à un candidat (`niveau = 'complet'`) : c'est un arbitrage, à proposer dans le rapport.
 
 ## 9. Liste de contrôle avant remise

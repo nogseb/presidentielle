@@ -37,7 +37,9 @@ jobs:
           node --check outils/demo.mjs
 
       - name: Données du quiz
-        run: node outils/quiz/verifier.mjs public/data/quiz-2022.json
+        run: |
+          node outils/quiz/verifier.mjs public/data/quiz-2022.json
+          node outils/quiz/verifier.mjs public/data/quiz-2027.json
 
       - name: Importer le schéma et les données dans MySQL 8.0
         run: |
