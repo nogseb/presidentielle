@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- Repères 2027 · image de partage (Open Graph), 1200 × 630.
+     Régénérer : node outils/partage/generer.mjs (Playwright) → public/assets/partage.png
+     Contenu centré : Teams et d'autres messageries recadrent l'aperçu au centre. -->
+<html lang="fr"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Archivo";font-weight:100 900;font-stretch:62% 125%;src:url(../../public/assets/fonts/archivo-latin-variable.woff2) format("woff2")}
+@font-face{font-family:"Atkinson";font-weight:400;src:url(../../public/assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson";font-weight:700;src:url(../../public/assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{background:#151922;color:#ECEEF2;font-family:"Atkinson",sans-serif;position:relative}
+.cadre{position:absolute;inset:0;display:grid;justify-items:center;align-content:center;text-align:center;gap:0}
+svg.hc{width:600px;height:203px;margin-bottom:30px}
+h1{font-family:"Archivo";font-weight:800;font-stretch:112%;font-size:96px;line-height:.95;letter-spacing:-.02em}
+h1 b{color:#151922;background:#FFD84D;padding:0 14px 3px;border-radius:8px;margin-left:8px;display:inline-block}
+p.sous{font-size:34px;margin-top:22px;color:#ECEEF2}
+p.bas{position:absolute;left:0;right:0;bottom:34px;text-align:center;font-size:25px;color:#AEB4BF;letter-spacing:.01em}
+p.bas span{color:#FFD84D;font-weight:700}
+</style></head><body>
+<div class="cadre">
+  <svg class="hc" viewBox="0 0 520 176" aria-hidden="true" id="hc"></svg>
+  <h1>Repères<b>2027</b></h1>
+  <p class="sous">La présidentielle en lecture rapide</p>
+</div>
+<p class="bas">Actualité sourcée · candidatures · propositions comparées · quiz · <span>nogues.app/presidentielle</span></p>
+<script>
+  // Hémicycle de pastilles, rappel de l'échiquier du site ; quelques sièges en jaune
+  const s = document.getElementById("hc"), cx = 260, cy = 170, rangs = [[96, 9], [128, 12], [160, 15]];
+  let h = "", k = 0;
+  const jaunes = new Set([4, 13, 22, 30]);
+  rangs.forEach(([r, n]) => { for (let j = 0; j < n; j++) { const a = Math.PI - (j + .5) * Math.PI / n; const x = cx + r * Math.cos(a), y = cy - r * Math.sin(a);
+    h += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10.5" fill="${jaunes.has(k) ? "#FFD84D" : "#3D424C"}"/>`; k++; } });
+  s.innerHTML = h;
+</script>
+</body></html>
