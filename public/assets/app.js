@@ -362,13 +362,20 @@
       return `${esc(ph.auteur)}, ${lic}, <a href="${esc(ph.source)}" target="_blank" rel="noopener">Wikimedia Commons</a>`;
     };
     const investi = c => c.dk === "primaire" || c.dk === "parti";
+    /* Programme publié : repère violet (cercle autour du portrait, pictogramme devant le nom) et texte,
+     * jamais la couleur seule ; le jaune reste réservé à la sélection. */
+    const aProg = c => !!c.prog;
+    const PROG_I = `<svg class="prog-i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9z"/><path d="M9.5 1.5v3h3M5.75 8h4.5M5.75 10.75h4.5"/></svg>`;
+    const progNom = c => aProg(c) ? PROG_I : "";
+    const progVh = c => aProg(c) ? `<span class="vh">, programme publié</span>` : "";
+    const progTip = c => aProg(c) ? " · programme publié" : "";
     const aConfirmer = c => !OFFICIELS && (c.st === "a_confirmer" || c.dk === "annonce" || (!c.st && (c.f || []).indexOf("Candidature à confirmer") >= 0));
     const pl = (n, un, plusieurs) => n > 1 ? plusieurs : un;
     const FILTRES = [
       { k: "toutes", l: n => OFFICIELS ? pl(n, "candidat officiel", "candidats officiels") : pl(n, "candidature", "candidatures"), t: () => true },
       { k: "investies", l: n => pl(n, "investie par un parti ou une primaire", "investies par un parti ou une primaire"), t: investi },
       { k: "confirmer", l: () => "en attente de confirmation", t: aConfirmer, phase1: true },
-      { k: "programme", l: n => pl(n, "programme publié", "programmes publiés"), t: c => !!c.prog },
+      { k: "programme", l: n => pl(n, "programme publié", "programmes publiés"), t: aProg, i: PROG_I },
     ];
     let filtre = "toutes";
     let vue = "fiches";
@@ -377,7 +384,7 @@
       $("#cand-tiles").innerHTML = FILTRES.filter(f => !(f.phase1 && OFFICIELS)).map(f => {
         const n = DATA.candidats.filter(f.t).length;
         const vide = n === 0 && f.k !== "toutes";
-        return `<button type="button" class="tile" data-f="${f.k}" aria-pressed="${filtre === f.k}"${vide ? " disabled" : ""}><b>${n}</b><span>${esc(f.l(n))}</span></button>`;
+        return `<button type="button" class="tile" data-f="${f.k}" aria-pressed="${filtre === f.k}"${vide ? " disabled" : ""}><b>${n}</b><span>${f.i || ""}${esc(f.l(n))}</span></button>`;
       }).join("");
     }
 
@@ -392,7 +399,7 @@
     }
 
     function card(c) {
-      const badges = (c.b || []).map(x => `<span class="badge">${esc(x)}</span>`).concat((c.f || []).map(x => `<span class="badge flag">${esc(x)}</span>`)).join("");
+      const badges = (aProg(c) ? [`<span class="badge prog">${PROG_I}Programme publié</span>`] : []).concat((c.b || []).map(x => `<span class="badge">${esc(x)}</span>`)).concat((c.f || []).map(x => `<span class="badge flag">${esc(x)}</span>`)).join("");
       const rows = [
         ["Date", c.d ? `${esc(dateTxt(c))} <span class="kv-n">(${esc((MOT_DATE[c.dk] || "Déclaration").toLowerCase())})</span>` : `<span class="todo">À sourcer</span>`],
         ["Programme", c.prog ? `<a href="${esc(c.prog.url)}" target="_blank" rel="noopener">consulter</a>${c.prog.date ? ` <span class="kv-n">(${esc(fmt(c.prog.date, { day: "numeric", month: "long", year: "numeric" }))})</span>` : ""}` : "non publié à ce jour"],
@@ -407,7 +414,7 @@
       rows.push(["Biographie", c.bio && c.bioSrc ? link(c.bioSrc) : `<span class="todo">À documenter</span>`]);
       if (PHOTOS[c.id]) rows.push(["Photo", creditPhoto(c.id)]);
       const age = ageOf(c.nai);
-      return `<details class="cand" id="cand-${esc(c.id)}">
+      return `<details class="cand${aProg(c) ? " a-prog" : ""}" id="cand-${esc(c.id)}">
           <summary>
             ${avatar(c)}
             <span class="who"><span class="nm">${esc(c.p)} <span class="last">${esc(c.n)}</span></span><span class="pt"><span class="${c.parti ? "" : "sans"}">${esc(c.parti || "Sans parti indiqué")}</span>${age ? ` · ${age} ans` : ""}</span></span>
@@ -428,7 +435,7 @@
     function chipCand(c, avecMois) {
       const jour = c.dp === "mois" ? "" : String(Number(c.d.slice(8, 10)));
       const suffixe = avecMois ? fmt(c.d, c.dp === "mois" ? { month: "short", year: "numeric" } : { day: "numeric", month: "short", year: "numeric" }) : jour;
-      return `<button type="button" class="who-chip" data-cand="${esc(c.id)}" data-tip="${esc(fullName(c) + (c.parti ? " (" + c.parti + ")" : "") + " · " + dateLabel(c))}">${esc(fullName(c))}${suffixe ? `<span class="cm-d">${esc(suffixe)}</span>` : ""}</button>`;
+      return `<button type="button" class="who-chip${aProg(c) ? " prog" : ""}" data-cand="${esc(c.id)}" data-tip="${esc(fullName(c) + (c.parti ? " (" + c.parti + ")" : "") + " · " + dateLabel(c) + progTip(c))}">${progNom(c)}${esc(fullName(c))}${progVh(c)}${suffixe ? `<span class="cm-d">${esc(suffixe)}</span>` : ""}</button>`;
     }
     function renderChrono(list) {
       if (!list.length) { $("#chrono").innerHTML = `<p class="empty">Aucune candidature ne correspond.</p>`; return; }
@@ -447,7 +454,7 @@
       if (anciens.length) rows.push(`<div class="cm-row"><span class="cm-l">Plus tôt</span><span class="cm-n">${anciens.length}</span><span class="cm-c">${anciens.map(c => chipCand(c, true)).join("")}</span></div>`);
       $("#chrono").innerHTML = `<p class="small">Du plus récent au plus ancien. Date retenue : déclaration publique, annonce, ou désignation par un parti ou une primaire. Un nom ouvre la fiche correspondante.</p>
         <div class="cm">${rows.join("")}</div>
-        ${sans.length ? `<details class="cm-todo"><summary>${sans.length} ${pl(sans.length, "date", "dates")} de déclaration à sourcer</summary><div class="cm-c">${sans.map(c => `<button type="button" class="who-chip" data-cand="${esc(c.id)}">${esc(fullName(c))}</button>`).join("")}</div></details>` : ""}`;
+        ${sans.length ? `<details class="cm-todo"><summary>${sans.length} ${pl(sans.length, "date", "dates")} de déclaration à sourcer</summary><div class="cm-c">${sans.map(c => `<button type="button" class="who-chip${aProg(c) ? " prog" : ""}" data-cand="${esc(c.id)}">${progNom(c)}${esc(fullName(c))}${progVh(c)}</button>`).join("")}</div></details>` : ""}`;
     }
 
     /* Échiquier : hémicycle des candidatures, de gauche à droite selon l'ordre de la grille des nuances
@@ -464,7 +471,7 @@
     const NU_SOURCE = "https://www.resultats-elections.interieur.gouv.fr/municipales2026/referentiel.html";
     const AVEC_NUANCES = DATA.candidats.some(c => c.nu);
     const placeOf = c => c.nu && c.nu !== "DIV" && NU_ORDRE[c.nu] !== undefined;
-    const tipCand = c => fullName(c) + " · " + (c.parti || "sans parti indiqué") + (c.nu ? " · " + NU_LIB[c.nu] : "") + (c.nuM ? " (" + c.nuM + ")" : "");
+    const tipCand = c => fullName(c) + " · " + (c.parti || "sans parti indiqué") + (c.nu ? " · " + NU_LIB[c.nu] : "") + (c.nuM ? " (" + c.nuM + ")" : "") + progTip(c);
 
     function renderEchiquier(list) {
       const box = $("#echiquier");
@@ -524,14 +531,14 @@
       });
       places.forEach((c, i) => {
         const [x, y] = xy(sieges[i].r, sieges[i].a), [l, t] = pc(x, y);
-        h += `<button type="button" class="seat${vus.has(c.id) ? "" : " off"}" tabindex="-1" data-cand="${esc(c.id)}" data-nu="${c.nu}" style="left:${l}%;top:${t}%;width:${(D / W * 100).toFixed(2)}%" data-tip="${esc(tipCand(c))}">${PHOTOS[c.id] ? `<img src="${esc(PHOTOS[c.id].fichier)}" alt="" loading="lazy" decoding="async">` : `<span>${esc(initials(c))}</span>`}</button>`;
+        h += `<button type="button" class="seat${vus.has(c.id) ? "" : " off"}${aProg(c) ? " prog" : ""}" tabindex="-1" data-cand="${esc(c.id)}" data-nu="${c.nu}" style="left:${l}%;top:${t}%;width:${(D / W * 100).toFixed(2)}%" data-tip="${esc(tipCand(c))}">${PHOTOS[c.id] ? `<img src="${esc(PHOTOS[c.id].fichier)}" alt="" loading="lazy" decoding="async">` : `<span>${esc(initials(c))}</span>`}</button>`;
       });
       const [cl, ct] = pc(0, -0.04), [gl, gt] = pc(-(R0 + R1) / 2, 0.065), [dl] = pc((R0 + R1) / 2, 0);
       const centre = `<b>${N}</b><span>${pl(N, "candidature placée", "candidatures placées")}<br>sur ${DATA.candidats.length}</span>`;
       echiquierCentre = nu => { const g = groupes.find(x => x.nu === nu); return g ? `<b>${g.c.length}</b><span>${esc(NU_LIB[nu])}</span>` : centre; };
       h += `<div class="hc-centre" id="hc-centre" style="left:${cl}%;top:${ct}%">${centre}</div>`
         + `<span class="hc-bout" style="left:${gl}%;top:${gt}%">Gauche</span><span class="hc-bout" style="left:${dl}%;top:${gt}%">Droite</span>`;
-      const chip = c => `<button type="button" class="who-chip${vus.has(c.id) ? "" : " off"}" data-cand="${esc(c.id)}" data-tip="${esc(tipCand(c))}">${esc(fullName(c))}</button>`;
+      const chip = c => `<button type="button" class="who-chip${vus.has(c.id) ? "" : " off"}${aProg(c) ? " prog" : ""}" data-cand="${esc(c.id)}" data-tip="${esc(tipCand(c))}">${progNom(c)}${esc(fullName(c))}${progVh(c)}</button>`;
       box.innerHTML = `<p class="small">De gauche à droite, chaque candidature est placée selon la nuance politique de son parti, dans l'ordre de la <a href="${NU_SOURCE}" target="_blank" rel="noopener">grille des nuances du ministère de l'Intérieur</a> (municipales 2026) ; ordre alphabétique au sein d'une nuance. Ce placement ne mesure ni la radicalité ni la proximité des programmes. Un nom ou un portrait ouvre la fiche.</p>
         <div class="hc-cadre${hcPlein ? " plein" : ""}" id="hc-cadre" style="--hc-r:${(W / H).toFixed(4)}">
           <button type="button" class="hc-ouvrir" id="hc-ouvrir" aria-label="Afficher l'hémicycle en plein écran, en paysage" title="Plein écran, en paysage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
@@ -596,6 +603,9 @@
       const total = DATA.candidats.length;
       $("#cands-n").textContent = `${list.length} sur ${total} affichée${list.length > 1 ? "s" : ""}`;
       $("#cands-n").hidden = list.length === total;
+      const nProg = DATA.candidats.filter(aProg).length;
+      $("#prog-cle").hidden = !nProg;
+      $("#prog-cle").innerHTML = `<span class="prog-rond" aria-hidden="true"></span><span>Repère violet : programme publié (${nProg} ${pl(nProg, "candidature", "candidatures")} sur ${total}), cercle autour du portrait et pictogramme ${PROG_I} devant le nom.</span>`;
       $("#cands").innerHTML = list.length ? list.map(card).join("")
         : `<p class="empty">Aucune candidature ne correspond${$("#q").value.trim() ? ` à « ${esc($("#q").value.trim())} »` : " à ce filtre"}.</p>`;
       renderChrono(list);

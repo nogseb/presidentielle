@@ -22,6 +22,8 @@
   --mark-soft:rgba(255,216,77,.6);
   --mark-bg:#FFF3C4;
   --on-mark:#151922;
+  --prog:#4000BF;
+  --prog-bg:#EEE6FF;
   --f-display:"Archivo","Arial Narrow",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
   --w:52rem;
@@ -33,12 +35,14 @@
   :root:not([data-theme="light"]){
     --bg:#0E1014;--surface:#161920;--ink:#ECEEF2;--ink-2:#AEB4BF;--muted:#8B919C;
     --line:#272B33;--line-strong:#3D424C;--chip:#21252D;--mark:#E8BC34;--mark-soft:rgba(232,188,52,.32);--mark-bg:rgba(232,188,52,.16);
+    --prog:#A994FF;--prog-bg:rgba(169,148,255,.18);
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0E1014;--surface:#161920;--ink:#ECEEF2;--ink-2:#AEB4BF;--muted:#8B919C;
   --line:#272B33;--line-strong:#3D424C;--chip:#21252D;--mark:#E8BC34;--mark-soft:rgba(232,188,52,.32);--mark-bg:rgba(232,188,52,.16);
+  --prog:#A994FF;--prog-bg:rgba(169,148,255,.18);
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -324,6 +328,18 @@ html.hc-plein-ouvert,html.hc-plein-ouvert body{overflow:hidden}
   details.cand summary{padding:10px 12px}
 }
 .empty{padding:18px 2px;color:var(--muted)}
+/* Programme publié : repère violet commun aux trois vues (cercle autour du portrait, pictogramme devant le nom) */
+.prog-i{width:.95em;height:.95em;flex:none;fill:none;stroke:var(--prog);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.12em}
+.prog-cle{display:flex;align-items:center;gap:8px;margin:0}
+.prog-rond{width:14px;height:14px;flex:none;border-radius:50%;background:var(--chip);border:2px solid var(--surface);box-shadow:0 0 0 2.5px var(--prog);margin-inline:3px}
+.tile .prog-i{margin-right:5px}
+.badge.prog{display:inline-flex;align-items:center;gap:4px;background:var(--prog-bg)}
+details.cand.a-prog .mono{box-shadow:0 0 0 2px var(--surface),0 0 0 4.5px var(--prog)}
+.seat.prog{box-shadow:0 0 0 3px var(--prog)}
+.seat.prog:hover,.seat.prog.on{box-shadow:0 0 0 3px var(--prog),0 0 0 5.5px var(--ink)}
+.who-chip.prog{border-color:var(--prog);box-shadow:inset 0 0 0 1px var(--prog)}
+.who-chip .prog-i{align-self:center}
+.who-chip.prog:hover{box-shadow:inset 0 0 0 1px var(--prog),0 0 0 1px var(--ink)}
 
 /* Thèmes */
 .demo{border:1px dashed var(--line-strong);border-radius:6px;padding:12px 14px;background:repeating-linear-gradient(135deg,transparent 0 9px,var(--chip) 9px 10px);font-size:.9rem}
