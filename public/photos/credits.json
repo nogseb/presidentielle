@@ -209,6 +209,14 @@
    "source": "https://commons.wikimedia.org/wiki/File:Huma2023MarineTondelier_(cropped).jpg",
    "date": "2023-09-17"
   },
+  "villepin": {
+   "fichier": "photos/villepin.webp",
+   "auteur": "Georges Seguin (Okki)",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Dominique_de_Villepin_20100330_Salon_du_livre_de_Paris_2_cropped.jpg",
+   "date": "2010-03-30"
+  },
   "zemmour": {
    "fichier": "photos/zemmour.webp",
    "auteur": "Anh De France",
@@ -218,5 +226,5 @@
    "date": "2022-04-25"
   }
  },
- "mis_a_jour_le": "2026-11-16"
+ "mis_a_jour_le": "2026-12-03"
 }
