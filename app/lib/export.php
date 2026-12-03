@@ -412,13 +412,14 @@ final class ExportSite
             return null;
         }
         $stmt = $this->db->prepare(
-            'SELECT c.prenom, c.nom, r.valeur_min, r.valeur_max FROM sondage_resultat r
+            'SELECT c.slug, c.prenom, c.nom, r.valeur_min, r.valeur_max FROM sondage_resultat r
              JOIN candidat c ON c.id = r.candidat_id WHERE r.sondage_id = ? ORDER BY c.nom, c.prenom'
         );
         $stmt->execute([$s['id']]);
         $rows = [];
         foreach ($stmt as $r) {
             $rows[] = [
+                'id' => $r['slug'],
                 'n'  => $r['prenom'] . ' ' . $r['nom'],
                 'lo' => self::nombre($r['valeur_min']),
                 'hi' => self::nombre($r['valeur_max']),

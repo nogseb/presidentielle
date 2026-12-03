@@ -368,6 +368,10 @@ details.cand.a-prog .mono{box-shadow:0 0 0 2px var(--surface),0 0 0 4.5px var(--
 .dp-bar{position:absolute;top:50%;height:12px;margin-top:-6px;box-sizing:border-box;border-radius:6px;background:var(--mark);border:1.5px solid #151922;min-width:12px}
 .dp-bar::after{content:"";position:absolute;inset:-9px -4px}
 .dp-axis{display:grid;grid-template-columns:6.4rem 1fr 5.2rem;gap:10px}
+/* Sondage classé de la gauche à la droite : repères en tête et en fin d'axe, puis groupe hors de l'axe */
+.dp-bout{font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:2px 0}
+.dp-sep{margin:10px 0 2px;padding-top:10px;max-width:none;border-top:1px dashed var(--line-strong);font-size:.84rem;font-weight:700}
+.dp-sep span{font-weight:400;color:var(--muted)}
 .dp-ticks{position:relative;height:20px;font-size:.76rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .dp-ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
 .cat{display:grid;gap:6px}
