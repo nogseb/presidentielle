@@ -887,14 +887,30 @@
       }
       const min = 0, max = Math.max(40, Math.ceil(Math.max.apply(null, S.rows.map(r => r.hi)) / 10) * 10);
       const ticks = []; for (let t = 0; t <= max; t += 10) ticks.push(t);
-      $("#poll-lecture").textContent = (S.lecture || "") + " Candidats dans l'ordre alphabétique.";
+      // Ordre de l'échiquier : de la gauche (en haut) à la droite (en bas) selon la nuance du parti,
+      // alphabétique au sein d'une nuance ; divers, sans étiquette ou candidature retirée en fin de liste.
+      const candDe = r => DATA.candidats.find(c => c.id === r.id) || DATA.candidats.find(c => fullName(c) === r.n);
+      const rows = S.rows.map(r => { const c = candDe(r); return Object.assign({}, r, { c, nom: c ? c.n : r.n.split(" ").slice(-1)[0] }); });
+      const parNom = (a, b) => a.nom.localeCompare(b.nom, "fr");
+      const axe = AVEC_NUANCES ? rows.filter(r => r.c && placeOf(r.c)).sort((a, b) => NU_ORDRE[a.c.nu] - NU_ORDRE[b.c.nu] || parNom(a, b)) : [];
+      const hors = AVEC_NUANCES ? rows.filter(r => !(r.c && placeOf(r.c))).sort(parNom) : rows.slice().sort(parNom);
+      const nuDe = r => r.c && r.c.nu ? NU_LIB[r.c.nu] : "";
+      $("#poll-lecture").textContent = (S.lecture || "") + (AVEC_NUANCES
+        ? " Candidats classés de la gauche, en haut, à la droite, en bas, selon la nuance politique de leur parti, dans l'ordre de l'échiquier de la page Candidats ; divers et sans étiquette en fin de liste."
+        : " Candidats dans l'ordre alphabétique.");
       const short = n => n.indexOf("Le Pen") >= 0 ? "Le Pen" : n.split(" ").slice(-1)[0];
-      $("#poll").innerHTML = S.rows.map(r => {
+      const ligne = r => {
         const l = (r.lo - min) / (max - min) * 100, w = (r.hi - r.lo) / (max - min) * 100;
         const lab = r.lo === r.hi ? `${fr(r.lo)} %` : `${fr(r.lo)}–${fr(r.hi)} %`;
-        return `<div class="dp-row"><span class="dp-name" title="${esc(r.n)}">${esc(short(r.n))}</span><span class="dp-track">${gridLines(min, max, ticks)}<span class="dp-bar" style="left:${l}%;width:${w}%" tabindex="0" data-tip="${esc(r.n + " · " + (r.lo === r.hi ? fr(r.lo) + " %" : "de " + fr(r.lo) + " à " + fr(r.hi) + " % selon les scénarios"))}"></span></span><span class="dp-val">${esc(lab)}</span></div>`;
-      }).join("") + axisRow(min, max, ticks, t => t + " %");
-      $("#poll-table").innerHTML = `<table><thead><tr><th>Candidat</th><th>Plus bas</th><th>Plus haut</th></tr></thead><tbody>${S.rows.map(r => `<tr><td>${esc(r.n)}</td><td class="num">${fr(r.lo)} %</td><td class="num">${fr(r.hi)} %</td></tr>`).join("")}</tbody></table>`;
+        const nu = nuDe(r);
+        return `<div class="dp-row"><span class="dp-name" title="${esc(r.n + (nu ? " · " + nu : ""))}">${esc(short(r.n))}</span><span class="dp-track">${gridLines(min, max, ticks)}<span class="dp-bar" style="left:${l}%;width:${w}%" tabindex="0" data-tip="${esc(r.n + (nu ? " · " + nu : "") + " · " + (r.lo === r.hi ? fr(r.lo) + " %" : "de " + fr(r.lo) + " à " + fr(r.hi) + " % selon les scénarios"))}"></span></span><span class="dp-val">${esc(lab)}</span></div>`;
+      };
+      const bout = t => `<div class="dp-bout" aria-hidden="true">${t}</div>`;
+      $("#poll").innerHTML = (axe.length ? bout("Gauche") + axe.map(ligne).join("") + bout("Droite") : "")
+        + (hors.length ? (axe.length ? `<p class="dp-sep">Hors de l'axe gauche-droite <span>· divers ou sans étiquette</span></p>` : "") + hors.map(ligne).join("") : "")
+        + axisRow(min, max, ticks, t => t + " %");
+      const ordre = axe.concat(hors);
+      $("#poll-table").innerHTML = `<table><thead><tr><th>Candidat</th>${AVEC_NUANCES ? "<th>Nuance du parti</th>" : ""}<th>Plus bas</th><th>Plus haut</th></tr></thead><tbody>${ordre.map(r => `<tr><td>${esc(r.n)}</td>${AVEC_NUANCES ? `<td>${esc(nuDe(r) || "—")}</td>` : ""}<td class="num">${fr(r.lo)} %</td><td class="num">${fr(r.hi)} %</td></tr>`).join("")}</tbody></table>`;
       $("#poll-mentions").innerHTML = `${esc(S.mentions)}${S.url ? ` <a href="${esc(S.url)}" target="_blank" rel="noopener">Voir l'enquête</a>` : ""} · <a href="${esc(S.notice || "https://www.commission-des-sondages.fr/")}" target="_blank" rel="noopener">Commission des sondages</a>`;
     }
 
