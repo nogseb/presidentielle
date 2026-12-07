@@ -98,21 +98,23 @@ VALUES ((SELECT id FROM candidat WHERE slug = 'slug-du-candidat'),
 
 ### Publier le digest de la semaine
 
+À partir de S50 2026, les bornes suivent ISO 8601 (lundi et dimanche inclus, heure de Paris). Le digest est publié après clôture, jamais à partir d'un rapport provisoire. Les digests historiques ne sont pas renommés.
+
 ```sql
-INSERT INTO digest (debut, fin, publie) VALUES ('2026-10-18', '2026-10-24', 0);
+INSERT INTO digest (debut, fin, publie) VALUES ('2026-10-19', '2026-10-25', 0);
 
 -- axe et portee : facultatifs (NULL = règle par défaut selon le type, voir docs/modele-de-donnees.md)
 INSERT INTO evenement (date_evenement, type, axe, portee, titre, digest_id, etat)
 VALUES ('2026-10-20', 'candidature', 1, 'course', 'Une phrase factuelle, sans adjectif.',
-        (SELECT id FROM digest WHERE debut = '2026-10-18'), 'a_valider');
+        (SELECT id FROM digest WHERE debut = '2026-10-19'), 'a_valider');
 
 INSERT INTO evenement_source (evenement_id, source_id)
 VALUES (LAST_INSERT_ID(), (SELECT id FROM source WHERE cle = 'cle-de-la-source'));
 
 -- Le lundi, après relecture des cinq faits :
 UPDATE evenement SET etat = 'valide', verifie_le = CURDATE(), verifie_par = 'SN'
-WHERE digest_id = (SELECT id FROM digest WHERE debut = '2026-10-18');
-UPDATE digest SET publie = 1 WHERE debut = '2026-10-18';
+WHERE digest_id = (SELECT id FROM digest WHERE debut = '2026-10-19');
+UPDATE digest SET publie = 1 WHERE debut = '2026-10-19';
 ```
 
 ### Rédiger la biographie et l'âge d'un candidat
@@ -158,7 +160,7 @@ Une ligne dans `debat` (mesure à l'infinitif, contexte de deux phrases, un chif
 
 ### Importer une veille sans phpMyAdmin
 
-Chaque veille hebdomadaire est livrée dans `database/veille/<AAAA-MM-JJ>/` : `rapport.md`, `saisie.sql`, `validation.sql`. Une fois le dossier sur `main` :
+Chaque veille hebdomadaire clôturée est livrée dans `database/veille/<AAAA-MM-JJ>/` (date du dimanche de fin de période ISO à compter de S50 2026) : `rapport.md`, `saisie.sql`, `validation.sql`. Un rapport provisoire reste en brouillon jusqu'à sa clôture et n'est pas importable. Une fois le dossier complet sur `main` :
 
 1. Actions → **Importer une veille** → Run workflow : semaine, étape `saisie`. Les contenus entrent en base à l'état `a_valider` ; rien n'est publié. La trace `import-saisie.json` reprend le contrôle final du fichier.
 2. Relire `rapport.md` ; supprimer de `validation.sql` (crayon « Edit this file ») les blocs refusés.
