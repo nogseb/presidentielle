@@ -26,7 +26,7 @@ MySQL est la source de vérité. Le site public ne lit jamais la base : il lit `
 
 | Table | Rôle | Points d'attention |
 | --- | --- | --- |
-| `digest` | une semaine de veille | `publie = 1` pour l'afficher ; seul le plus récent publié est exporté |
+| `digest` | une semaine de veille | à compter de S50 2026, `debut` = lundi ISO et `fin` = dimanche ISO ; conserver les bornes historiques ; `publie = 1` seulement après clôture et validation humaine ; seul le plus récent publié est exporté |
 | `evenement` | un fait daté | `type` : candidature, programme, sondage, institutions, décompte, société civile… ; 5 faits au plus par digest ; `axe` (1 à 8) et `portee` (`course`, `engagement`, `signal`) placent le fait sur le radar, NULL = règle par défaut selon le type |
 | `evenement_source`, `evenement_candidat` | liens d'un fait vers ses sources et candidats | un fait sans source n'est pas publié |
 | `sondage`, `sondage_resultat` | enquêtes d'intentions de vote | résultats en fourchette `valeur_min` / `valeur_max` ; mentions obligatoires (institut, commanditaire, échantillon, marge) |
