@@ -1,5 +1,103 @@
 # Repères 2027 — Veille S50 · du 7 au 13 décembre 2026
 
+**Édition clôturée le 14 décembre 2026 — à valider humainement.** Semaine ISO lundi–dimanche. Couverture documentaire partielle ; aucun import ni SQL. L'édition d'ouverture est conservée intégralement en annexe pour préserver les ajouts existants.
+
+## 1. Synthèse
+- Le 13 décembre, les Écologistes ratifient l'accord avec LFI à 67 % des suffrages exprimés ; Marine Tondelier annonce son retrait.
+- Le décret du 9 décembre, publié le 10, modifie les modalités des parrainages et des procurations.
+- Elabe publie le 12 décembre cinq configurations de premier tour, avant le résultat du vote écologiste.
+- Odoxa et OpinionWay publient également des intentions de vote pendant la semaine.
+- Le grand oral de la presse présidentielle s'est tenu le 7 décembre.
+
+## 2. Faits retenus (quatre)
+| Date | Type | Axe | Portée | Fait | Candidats | Sources |
+|---|---|---|---|---|---|---|
+| 13/12 | ralliement | 1 | course | Les adhérents des Écologistes approuvent à 67 % des suffrages exprimés l'accord avec LFI ; Marine Tondelier annonce son retrait au profit de Jean-Luc Mélenchon. | tondelier, melenchon | C1–C3 |
+| 12/12 | sondage | 4 | signal | Elabe mesure Marine Le Pen à 30–38,5 %, Jean-Luc Mélenchon à 17–20 % et David Lisnard à 14,5–21 % dans les configurations où chacun est testé. | le-pen, melenchon, lisnard | C6–C8 |
+| 10/12 | institutions | 2 | course | Le décret du 9 décembre est publié : il autorise les parrainages électroniques à compter du 1er janvier 2027 et fixe une échéance pour les demandes de procuration. | — | C4–C5 |
+| 07/12 | debat | 7 | signal | L'Association de la presse présidentielle réunit huit candidats pour des entretiens consacrés à la liberté d'informer, diffusés par les chaînes parlementaires. | philippe, villepin, attal, glucksmann, zemmour, retailleau, le-pen, melenchon | C9 |
+
+Axe 7 pour le grand oral, consacré aux médias et non à un débat existant ; portée signal car aucun engagement collectif. Portée course pour le décret car il modifie les règles pratiques du scrutin. Le retrait et le ralliement sont regroupés pour éviter un doublon.
+
+## 3. Mises à jour proposées
+| Domaine | Situation / proposition | Sources |
+|---|---|---|
+| État du projet | Snapshot main du 4 novembre, phase declares, dernier digest 25–31 octobre, 30 fiches, huit débats, Ipsos terrain 21–22 octobre. Le JSON de production n'a pas pu être relu le 14/12 ; le relevé du 7/12 (export du 3/12, digest 22–28 novembre, 29 fiches, Ifop terrain 27–30 novembre) reste historique et non une confirmation actuelle. | dépôt, annexe |
+| Candidatures | Proposer statut retire pour tondelier, date 13/12, et soutien à melenchon. Vérifier avant saisie si déjà intégré. Ne pas modifier les autres statuts par inférence. | C1–C3 |
+| Calendrier | Marquer le vote écologiste comme fait ; ajouter la possibilité électronique au 01/01/2027 et documenter la date limite des procurations. Le décret ne convoque pas les électeurs. | C4–C5 |
+| Règles | Envoi postal des parrainages toujours possible ; authentification FranceConnect+. Suppression de l'envoi à domicile des bulletins. Procurations au plus tard le vendredi précédent à minuit, applicable aux scrutins dont le premier tour est postérieur au 1er avril 2027. | C4–C5 |
+| Programmes | Meeting Lisnard du 13/12 signalé par le replay du Figaro ; vérifier les mesures nouvelles dans le discours intégral avant de les saisir. Piste de plan Le Pen du 8/12 à vérifier sur source de campagne. | C12–C13 |
+| Débats | Aucun nouveau cran suffisamment vérifié pour les huit débats existants. Le grand oral fournit une piste de débat sur l'audiovisuel public ; documenter les positions contradictoires avant création. | C9 |
+| Shift Project | Aucun fait directement lié à la présidentielle établi dans la recherche effectuée ; couverture non exhaustive. | — |
+| Biographies | Conserver les trois propositions labib, markovic, mikolajczak de l'ouverture (annexe), vérifier si elles sont encore manquantes. | annexe |
+
+### Sondage de référence proposé : Elabe pour BFMTV / La Tribune Dimanche
+Publication 12/12, terrain en ligne 10–11/12, quotas, 1 506 adultes résidant en France hexagonale dont 1 420 inscrits ; intentions parmi les inscrits ayant l'intention de voter, marges annoncées ±1,1 à ±3,4 points. Rapport p. 7 : fourchettes sur cinq configurations, uniquement quand la personnalité est testée.
+
+| Personnalité | Min–max (%) |
+|---|---:|
+| Nathalie Arthaud | 1–1,5 |
+| Fabien Roussel | 1,5–3 |
+| Jean-Luc Mélenchon | 17–20 |
+| Marine Tondelier | 1,5 |
+| Raphaël Glucksmann | 11,5–17 |
+| François Hollande | 8 |
+| Natacha Polony | 1,5 |
+| Teddy Riner | 1,5 |
+| Dominique de Villepin | 2 |
+| Gabriel Attal | 3 |
+| Édouard Philippe | 6,5–15,5 |
+| Bruno Retailleau | 2,5 |
+| David Lisnard | 14,5–21 |
+| Nicolas Dupont-Aignan | 3–3,5 |
+| Marine Le Pen | 30–38,5 |
+| Éric Zemmour | 3–4 |
+
+Ces fourchettes ne sont pas des marges d'erreur. Le terrain précède le résultat écologiste. Hollande est testé sans que cela établisse une candidature ; ne pas créer de fiche pour ce motif. Vérifier les slugs et la capacité du modèle à représenter les personnalités retirées ou non déclarées avant import. Aucun score absent assimilé à zéro.
+
+Autres enquêtes : Odoxa (8/12, terrain 2–3/12, 1 202 inscrits, bases premier tour 881–929, marges annoncées ±1,4–3,3 points ; notice 10419) ; OpinionWay PrésiTrack (10/12, notice 10424, rapport institut identifié ; dépouillement complet restant). Ifop LCI (notice 10423) reste à vérifier avec la publication institut. Ne pas moyenner ces enquêtes ni en tirer un pronostic.
+
+## 4. Faits écartés
+- Odoxa et OpinionWay : conservés dans le suivi des sondages, préférence éditoriale pour une enquête récente dans le digest.
+- Vote écologiste ouvert le 10 : regroupé avec le résultat du 13.
+- Sondages du 6 décembre : hors S50, annexe de transition conservée.
+- Baromètres de popularité et potentiel électoral : ne sont pas des intentions de vote au premier tour.
+- Déclarations et meetings sans mesure nouvelle vérifiée : pas de fait programmatique ajouté.
+
+## 5. Points à vérifier
+- Production inaccessible lors de cette collecte : anti-doublon définitif impossible ; semaines manquantes du snapshot à signaler sans rattrapage. S49 et S50 ont des rapports distincts, pas de preuve de publication en base.
+- Taux de participation écologiste : Public Sénat indique 80 %, LCP et TF1 75 % ; retenir seulement les 67 % concordants dans le digest. Retrouver le communiqué original du parti.
+- Dates précises des départs et soutiens de Jadot et Iordanoff ; ne pas les dater à partir de la seule reprise du 13.
+- Confirmer le débat droite-centre du 12 janvier et ses participants ; le Grand Oral jeunesse du 15 janvier reste annoncé.
+- Vérifier les sources primaires des programmes, les positions des huit débats, les publications Shift, les autres institutions et les biographies ; recherche non exhaustive.
+- Schéma SQL et migrations non intégralement relus ; aucun SQL demandé ni généré.
+
+## 6. Arbitrages
+Proposer Elabe comme référence sous réserve de contrôle de production et de représentation des candidats testés. Ne pas changer le comparateur sans vérifier trois enquêtes complètes et le critère parlementaire. Aucun nouveau débat ni erratum définitif. Le décret justifie une actualisation de la méthode et du calendrier, sans modifier les dates des tours annoncées. Ne pas importer avant validation humaine.
+
+## 7. Sources de clôture (consultées le 14/12/2026)
+- C1 — N3, 13/12, [Présidentielle 2027: les Écologistes approuvent leur accord de coalition avec La France insoumise à 67%](https://lcp.fr/actualites/presidentielle-2027-les-ecologistes-approuvent-leur-accord-de-coalition-avec-la-france), LCP.
+- C2 — N3, 13/12, [Présidentielle 2027 : les Écologistes valident leur ralliement à la candidature de Jean-Luc Mélenchon, 67% des militants approuvent l'accord proposé par Marine Tondelier](https://www.rtl.fr/actu/politique/presidentielle-2027-les-ecologistes-valident-leur-ralliement-a-la-candidature-de-jean-luc-melenchon-67-des-militants-approuvent-l-accord-propose-par-marine-tondelier-7900706887), RTL.
+- C3 — N3, 13/12, [Présidentielle 2027 : "Un moment puissant et un tournant dans la campagne", les Écologistes disent oui au ralliement avec LFI](https://www.tf1info.fr/politique/elections/presidentielle/video-presidentielle-2027-marine-tondelier-les-ecologistes-disent-oui-au-ralliement-avec-lfi-2481630.html), TF1.
+- C4 — N1, 10/12, [Décret n° 2026-1137 du 9 décembre 2026 relatif à l'élection du Président de la République et au vote par procuration](https://www.legifrance.gouv.fr/eli/decret/2026/12/9/INTP2628197D/jo/texte).
+- C5 — N1, 09/12, [Compte rendu du Conseil des ministres du 09 décembre 2026](https://www.info.gouv.fr/conseil-des-ministres/compte-rendu-du-conseil-des-ministres-du-09-12-2026).
+- C6 — N4, 12/12, [Les Français et l’élection présidentielle 2027](https://elabe.fr/presidentielle-2027-decembre/).
+- C7 — N4, [rapport Elabe du 12/12](https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/), pp. 2, 7.
+- C8 — N1, [notice 10430](https://www.commission-des-sondages.fr/files/notices/2026/decembre/10430-pres-les-francais-et-l-election-presidentielle-elabe-12-decembre.pdf).
+- C9 — N3, 07/12, [Présidentielle 2027 : ce qu’il faut retenir du grand oral des candidats sur la liberté d’informer](https://www.publicsenat.fr/actualites/politique/en-direct-suivez-le-grand-oral-des-candidats-a-la-presidentielle-sur-la-liberte-dinformer).
+- C10 — N4, 08/12, [Aujourd’hui, David Lisnard battrait Marine Le Pen au second tour](https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/), et [notice 10419](https://www.commission-des-sondages.fr/files/notices/2026/decembre/10419-pres-iv-odoxa-8-decembre.pdf).
+- C11 — N4, 10/12, [PrésiTrack, cinquième vague](https://www.opinion-way.com/wp-content/uploads/2026/12/OpinionWay-pour-Les-Echos-et-Radio-Classique-Barometre-Presitrack-2027-Vague-5-10-decembre-2026.pdf), [notice 10424](https://www.commission-des-sondages.fr/files/notices/2026/decembre/10424-pres-presitrack-vague-5-opinionway-10-decembre.pdf), [catalogue des notices](https://www.commission-des-sondages.fr/notices/).
+- C12 — N3, [Le Figaro, vidéos politiques](https://video.lefigaro.fr/figaro/politique), index du 13/12, piste à approfondir.
+- C13 — [Jeu de données - Programmes présidentielle 2027 : qui a publié son programme, quand, et les mesures par thème (Swipe Your President)](https://www.data.gouv.fr/datasets/programmes-presidentielle-2027-qui-a-publie-son-programme-quand-et-les-mesures-par-theme-swipe-your-president), 11/12, piste secondaire, non utilisée pour attribuer une mesure.
+
+---
+
+## Annexe — archive intégrale de l'édition provisoire du 7 décembre (non normative)
+
+Les statuts et échéances ci-dessous sont ceux de l'ouverture, remplacés par la clôture ci-dessus.
+
+# Repères 2027 — Veille S50 · du 7 au 13 décembre 2026
+
 **Statut : provisoire — ouverture le lundi 7 décembre 2026, collecte du matin (heure de Paris).**  
 **Clôture prévue : dimanche 13 décembre à 23 h 59 ; actualisation en édition clôturée le lundi 14 décembre.**  
 Convention : semaine ISO 8601, lundi–dimanche inclus. Le numéro S50 désigne la période couverte, non la date de diffusion. Aucun fait futur n'est considéré comme acquis. Rapport à relire ; aucun SQL, import ou déploiement.
